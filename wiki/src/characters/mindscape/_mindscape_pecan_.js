@@ -1,8 +1,8 @@
 // Fiche de Pecan.
 // Chargée et indexée par ./index.js : ne pas l’importer directement ailleurs.
 export default {
-  id: 'mindscape_pecan_modern',
-  firstName: 'Modern Pecan',
+  id: 'mindscape_pecan',
+  firstName: 'Pecan',
   lastName: 'Lündstrøm',
   alias: 'Botania\'s fastest athlete',
   icon: 'acorn',
@@ -52,8 +52,22 @@ export default {
     general_intelligence: 48000
   },
   personality: {
+    // Combat
     determination: 71, // Base [71]
     aggressiveness: 52, // Base [52]
+    bravery: 65, // Base [65%]
+    grit: 77, // Base [77%]
+    valor: 95, // Base [95%]
+    defiance: 75, // Base [75%]
+    competitiveness: 50, // Base [50%]
+
+    // Social
+    empathy: 55, // Base [55%]
+    charisma: 60, // Base [60%]
+    sociability: 67, // Base [67%]
+    encouragement: 76, // Base [76%]
+    courtesy: 41, // Base [41%]
+    diplomacy: 50, // Base [50%]
   },
   history:
     "???",
@@ -164,14 +178,95 @@ export default {
       },
     },
     {
+      id: 'superstar',
+      name: 'Superstar Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ff7300', '#5d00ff'],
+    },
+    {
+      id: 'supraluminal',
+      name: 'Supraluminal Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ffd000', '#c8ff00', '#ffffff'],
+    },
+    {
+      id: 'hyperstar',
+      name: 'Hyperstar Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#fafafa', '#ff9100', '#ff3c00'],
+    },
+    {
+      id: 'moonscorching',
+      name: 'Moonscorching',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#806902', '#792402'],
+    },
+    {
+      id: 'bloodghost',
+      name: 'Blood Ghost',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ff0000', '#ffffff'],
+    },
+    {
       id: 'super',
       name: 'Super Form',
       subtitle: '???',
       unlock: '???',
       acquiredLabel: '???',
       description: '???',
-      colors: ['#ffaa00', '#5d00ff'],
-    }
+      colors: ['#00ffea', '#007ce2'],
+    },
+    {
+      id: 'manglestar',
+      name: 'Manglestar Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#eaa6ff', '#a200ff', '#ff5100'],
+    },
+    {
+      id: 'shade',
+      name: 'Shady Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#000000', '#660000'],
+    },
+    {
+      id: 'heartbloom',
+      name: 'Heartbloom Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ff7ce9', '#ff2655', '#fff7f9'],
+    },
+    {
+      id: 'sir-rosegold',
+      name: 'Sir Rosegold Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ffe600', '#ffbb00', '#daba97'],
+    },
   ],
   combatTree: {
     start: 'debut',
@@ -185,7 +280,7 @@ export default {
         { if: 'Si la ligne de vue est dégagée', next: 'flash' },
         { if: 'Si un mur ou un obstacle bloque la vue', next: 'contourner' },
       ] },
-      { id: 'flash', text: 'Le faisceau aveugle l’ennemi un instant.', abilities: ['lumiere', 'teleport'], outcome: 'Flash de lumière, puis téléportation derrière la cible pour une attaque surprise.' },
+      { id: 'flash', text: 'Le faisceau aveugle l’ennemi un instant.', abilities: ['forward_spindash', 'super_dash'], outcome: 'Flash de lumière, puis téléportation derrière la cible pour une attaque surprise.' },
       { id: 'contourner', text: 'Un mur épais empêche la téléportation : Pecan doit se déplacer à pied.', branches: [
         { if: 'Si l’adversaire sort de sa couverture', next: 'flash' },
         { if: 'Si l’adversaire reste caché', next: 'attendre' },

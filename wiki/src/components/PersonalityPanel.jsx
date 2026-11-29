@@ -72,7 +72,7 @@ function Spectrum({ def, value }) {
       <div className="spectrum-head">
         <strong>{def.label}</strong>
         <span className={`badge ${over ? 'badge--over' : ''}`}>
-          {numericValue}% · {current ? current.label : 'Repère à rédiger'}
+          {numericValue}% · {current ? current.label : 'No trait yet...'}
         </span>
       </div>
 

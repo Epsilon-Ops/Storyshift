@@ -18,7 +18,7 @@
 //   acquiredLabel (date ou moment d’obtention), description, icon, image, colors, tier (sinon celui du personnage),
 //   stats (clés de data/stats.js), abilities (capacités propres à la forme), combatTree (arbre propre à la forme).
 
-import mindscape_pecan_modern from './mindscape/_mindscape_pecan_modern_.js'
+import mindscape_pecan from './mindscape/_mindscape_pecan_.js'
 import mindscape_dizzi_modern from './mindscape/_mindscape_dizzi_modern_.js'
 import mindscape_laval_modern from './mindscape/_mindscape_laval_modern_.js'
 import mindscape_mabel_modern from './mindscape/_mindscape_mabel_modern_.js'
@@ -29,6 +29,8 @@ import sega_knuckles_modern from './sega/_sega_knuckles_modern_.js'
 import sega_amy_modern from './sega/_sega_amy_modern_.js'
 import sega_metal_sonic_modern from './sega/_sega_metal_sonic_modern_.js'
 import sega_shadow_modern from './sega/_sega_shadow_modern_.js'
+
+import daymare_joni from './daymare/_daymare_joni_.js'
 
 import { STAT_DEFS } from '../data/stats.js'
 import { PERSONALITY_DEFS } from '../data/personality.js'
@@ -113,15 +115,33 @@ function normalize(raw) {
 export const MEDIA = [
   { id: 'mindscape', label: 'Mindscape' },
   { id: 'sega', label: 'SEGA' },
+  { id: 'daymare', label: 'Daymare' },
 ]
 
-const MINDSCAPE = [mindscape_pecan_modern, mindscape_dizzi_modern, mindscape_laval_modern, mindscape_mabel_modern]
-const SEGA = [sega_sonic_modern, sega_tails_modern, sega_knuckles_modern, sega_amy_modern, sega_metal_sonic_modern, sega_shadow_modern]
+const MINDSCAPE = [
+  mindscape_pecan,
+  mindscape_dizzi_modern,
+  mindscape_laval_modern,
+  mindscape_mabel_modern
+]
+const SEGA = [
+  sega_sonic_modern,
+  sega_tails_modern,
+  sega_knuckles_modern,
+  sega_amy_modern,
+  sega_metal_sonic_modern,
+  sega_shadow_modern
+]
+
+const DAYMARE = [
+  daymare_joni,
+]
 
 // Liste ordonnée de tous les personnages (médias d’abord, puis ordre de déclaration).
 export const characters = [
   ...MINDSCAPE.map((c) => normalize({ ...c, media: 'mindscape' })),
   ...SEGA.map((c) => normalize({ ...c, media: 'sega' })),
+  ...DAYMARE.map((c) => normalize({ ...c, media: 'daymare' })),
 ]
 
 // Index : identifiant -> fiche.

@@ -46,8 +46,8 @@ Traits :
     - x Patience
     - x Adaptability
     - x Ambition
-    - Temperance
-    - Openness
+    - x Temperance
+    - x Openness
     - Faith
     - Confidence
     - Hope
@@ -57,7 +57,7 @@ Traits :
     - Conscientiousness
     - Motivation
     - Passion
-    - Diligence
+    - Diligence (will to improve)
     - Steadfastness
     - Justice
     - Selflessness
@@ -66,34 +66,49 @@ Traits :
     - Integrity
     - Fairness
     - Decency
-    - Mercy
+    - Mercy (... vs Vindictiveness)
     - Humility
-    - Tolerance
-    - Forgiveness
-    - Wisdom
-    - Resourcefulness
-    - Prudence
-    - Creativity
+    - x Tolerance
+    - x Wisdom
+    - x Resourcefulness
+    - x Prudence
+    - x Creativity
     - Stoicism
     - Enthusiam
     - Playfulness
-    - Humor
-    - Defiance
-    - Eccentricity
-    - Mischievousness
+    - x Humor
+    - x Defiance
+    - x Eccentricity
+    - x Mischievousness
     - Wanderlust
-    - Diplomacy
-    - Persuasiveness
-    - Competitiveness
-    - Meticulousness
-    - Mysticism
-    - Opportunism
-    - Tenderness
-    - Valor
-    - Approachability
-    - Cooperation
-    - Seductiveness
+    - x Diplomacy
+    - x Persuasiveness
+    - x Competitiveness
+    - x Mysticism
+    - x Opportunism
+    - x Tenderness
+    - x Valor
+    - x Approachability
+    - x Cooperation
+    - x Seductiveness
     - Self-Belief
+    - Sacrifice
+    - Focus
+    - Gratitude
+    - Chivalry
+    - Accountability
+    - Hedonism
+    - Arrogance
+    - Narcissism
+    - Greed
+    - Envy
+    - Jealousy
+    - Pride
+    - Hypocrisy
+    - x Grudginess
+    - Paranoia
+    - Wonder
+    - Determinism (... vs Fatalism)
 
 Categories :
     - Combat (Traits related to fighting spirit, confrontation, courage, aggression, and survival.)
