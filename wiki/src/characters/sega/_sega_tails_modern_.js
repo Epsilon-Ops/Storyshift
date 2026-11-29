@@ -27,10 +27,7 @@ export default {
     aggressiveness: '?',
     bravery: '?',
     discipline: '?',
-    resilience: '?',
     instinct: '?',
-    temerity: '?',
-    daringness: '?',
     heroism: '?',
     grit: '?',
 
@@ -40,8 +37,6 @@ export default {
     assertiveness: '?',
     loyalty: '?',
     sociability: '?',
-    positivity: '?',
-    encouragement: '?',
     courtesy: '?',
     care: '?',
     love: '?',
@@ -51,13 +46,7 @@ export default {
     patience: '?',
     adaptability: '?',
     determination: '?',
-    spontaneity: '?',
-    flexibility: '?',
-    initiative: '?',
     ambition: '?',
-    self_control: '?',
-    open_mindedness: '?',
-    persistence: '?',
     faith: '?',
     confidence: '?',
     hope: '?',
@@ -81,17 +70,22 @@ export default {
     mercy: '?',
     humility: '?',
     tolerance: '?',
-    hate: '?'
   },
   history:
     "???",
-  relationships: [{}],
+  relationships: [
+    {
+      with: 'sega_sonic_modern',
+      type: 'Meilleur ami',
+      description: "Sonic est le héros qu’il a toujours voulu suivre. Il est là dans chaque course, chaque mission folle, et Tails ne l’abandonnerait pour rien au monde.",
+    },
+  ],
   /*relationships: [
     { with: 'kael', type: 'Alliée', description: 'Ancien partenaire de patrouille, devenu un allié de confiance malgré leurs désaccords.' },
     { with: 'serov', type: 'Ennemie', description: 'Serov a orchestré les expériences qui ont tué son mentor.' },
     { with: 'mira', type: 'Contact', description: 'Lui achète des informations sur les mouvements de La Faille.' },
   ],*/
-  locations: ['???'],
+  locations: ['station-square', 'emerald-coast'],
   objects: ['???'],
   abilities: [
     {
@@ -112,12 +106,13 @@ export default {
   ],
   arcs: [
     {
-      id: '???',
-      title: '???',
-      dateLabel: '???',
-      summary: '???',
+      id: 'sa-dx-tails',
+      title: 'Sonic Adventure DX',
+      dateLabel: 'Époque Mobius',
+      summary: 'Le crash de Tails sur la plage, et la course pour le retrouver.',
       steps: [
-        {}
+        { id: 't1', dateLabel: 'Jour 2', kind: 'scene', title: 'Atterrissage forcé', description: 'Le Tornado perd de l’altitude au-dessus de la plage. Tails n’a que quelques secondes pour se poser.' },
+        { id: 't2', dateLabel: 'Jour 2', kind: 'scene', title: 'Sonic arrive', description: 'Sonic le retrouve dans le sable, encore étourdi, mais déjà prêt à repartir.' },
       ],
     },
   ],

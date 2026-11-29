@@ -34,32 +34,45 @@ export default function PersonalityPanel({ personality = {} }) {
   )
 }
 
-// Repère le plus proche de la valeur.
-function nearestAnchor(anchors, value) {
-  return anchors.reduce((best, anchor) =>
-    Math.abs(anchor.at - value) < Math.abs(best.at - value)
-      ? anchor
-      : best
-  )
+// Repères utilisables : seuil numérique, libellé et description renseignés.
+function validAnchors(anchors = []) {
+  return anchors.filter((a) => Number.isFinite(a.at) && a.label && a.desc)
+}
+
+// Repère atteint : le dernier seuil inférieur ou égal à la valeur (117 atteint 105, pas 118).
+function reachedAnchor(anchors, value) {
+  const sorted = [...anchors].sort((a, b) => a.at - b.at)
+  let best = sorted[0]
+  for (const anchor of sorted) if (anchor.at <= value) best = anchor
+  return best
+}
+
+// Jalons affichés sous la barre : le repère atteint à 0, 25, 50, 75 et 100 %, sans doublon.
+const MILESTONES = [0, 25, 50, 75, 100]
+
+function milestoneAnchors(anchors) {
+  const inScale = anchors.filter((a) => a.at <= 100)
+  if (!inScale.length) return []
+  const picked = MILESTONES.map((m) => ({ milestone: m, anchor: reachedAnchor(inScale, m) }))
+  return picked.filter((p, i) => picked.findIndex((q) => q.anchor === p.anchor) === i)
 }
 
 function Spectrum({ def, value }) {
-  const numericValue = Number.isFinite(Number(value))
-    ? Number(value)
-    : 0
+  // La valeur réelle est affichée telle quelle (117 %) ; la barre et le curseur sont bornés à 0..100.
+  const numericValue = Number.isFinite(Number(value)) ? Number(value) : 0
+  const barValue = Math.max(0, Math.min(100, numericValue))
+  const over = numericValue > 100
 
-  const visualValue = Math.max(0, Math.min(100, numericValue))
-
-  const current = nearestAnchor(def.anchors, visualValue)
+  const anchors = validAnchors(def.anchors)
+  const current = anchors.length ? reachedAnchor(anchors, numericValue) : null
   const [from, to] = def.colors
 
   return (
     <article className="spectrum">
       <div className="spectrum-head">
         <strong>{def.label}</strong>
-
-        <span className="badge">
-          {numericValue}% · {current.label}
+        <span className={`badge ${over ? 'badge--over' : ''}`}>
+          {numericValue}% · {current ? current.label : 'Repère à rédiger'}
         </span>
       </div>
 
@@ -69,7 +82,7 @@ function Spectrum({ def, value }) {
         aria-label={def.label}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={visualValue}
+        aria-valuenow={numericValue}
         style={{
           background: `
             repeating-linear-gradient(
@@ -81,42 +94,32 @@ function Spectrum({ def, value }) {
           `,
         }}
       >
-        <span
-          className="spectrum-marker"
-          style={{
-            left: `${visualValue}%`,
-          }}
-        />
+        <span className="spectrum-marker" style={{ left: `${barValue}%` }} />
       </div>
+      {over && <p className="spectrum-over">Above scale by {numericValue - 100}%</p>}
 
-      <div className="spectrum-anchors">
-        <div className="spectrum-anchors-inner">
-          <div className="anchor-grid">
-            {def.anchors
-              .filter((anchor) => ![15, 35, 45, 65, 82, 88, 97, 118, 138].includes(anchor.at))
-              .map((anchor, index, visibleAnchors) => (
+      {anchors.length > 0 && (
+        <div className="spectrum-anchors">
+          <div className="spectrum-anchors-inner">
+            <div className="anchor-grid">
+              {milestoneAnchors(anchors).map(({ milestone, anchor }) => (
                 <span
-                  key={anchor.at}
-                  className={anchor.at === current.at ? 'current' : ''}
-                  style={{
-                    left: `${
-                      visibleAnchors.length === 1
-                        ? 50
-                        : (index / (visibleAnchors.length - 1)) * 100
-                    }%`,
-                  }}
+                  key={milestone}
+                  className={anchor === current ? 'current' : ''}
+                  style={{ left: `${milestone}%` }}
                 >
                   {anchor.at}%
                   <br />
                   {anchor.label}
                 </span>
               ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       <p className="muted small">
-        {current.desc}
+        {current ? current.desc : 'Aucun texte de repère pour ce trait pour le moment.'}
       </p>
     </article>
   )

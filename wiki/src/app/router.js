@@ -21,7 +21,7 @@ export const CHARACTER_TABS = [
   { id: 'capacites', label: 'Capacités & combat' },
   { id: 'personnalite', label: 'Personnalité' },
   { id: 'relations', label: 'Relations' },
-  { id: 'parcours', label: 'Parcours' },
+  { id: 'parcours', label: 'Histoires' },
   { id: 'dossier', label: 'Dossier' },
 ]
 

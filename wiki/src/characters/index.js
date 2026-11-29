@@ -73,6 +73,7 @@ function normalize(raw) {
   // Une valeur non numérique (fiche modèle « ? ») compte comme 50, sinon le moteur de matchups produit NaN.
   for (const key of PERSONALITY_KEYS) {
     const v = raw.personality?.[key]
+    // Les valeurs au-delà de 100 (ex. 117 %) sont conservées : seule la barre d’affichage est bornée.
     personality[key] = typeof v === 'number' && Number.isFinite(v) ? v : 50
   }
   for (const key of Object.keys(raw.personality ?? {})) {
@@ -108,18 +109,20 @@ function normalize(raw) {
 }
 
 // Liste ordonnée de tous les personnages.
+// Médias : les personnages sont regroupés par média dans la galerie.
+export const MEDIA = [
+  { id: 'mindscape', label: 'Mindscape' },
+  { id: 'sega', label: 'SEGA' },
+]
+
+const MINDSCAPE = [mindscape_pecan_modern, mindscape_dizzi_modern, mindscape_laval_modern, mindscape_mabel_modern]
+const SEGA = [sega_sonic_modern, sega_tails_modern, sega_knuckles_modern, sega_amy_modern, sega_metal_sonic_modern, sega_shadow_modern]
+
+// Liste ordonnée de tous les personnages (médias d’abord, puis ordre de déclaration).
 export const characters = [
-  mindscape_pecan_modern,
-  mindscape_dizzi_modern,
-  mindscape_laval_modern,
-  mindscape_mabel_modern,
-  sega_sonic_modern,
-  sega_tails_modern,
-  sega_knuckles_modern,
-  sega_amy_modern,
-  sega_metal_sonic_modern,
-  sega_shadow_modern,
-].map(normalize)
+  ...MINDSCAPE.map((c) => normalize({ ...c, media: 'mindscape' })),
+  ...SEGA.map((c) => normalize({ ...c, media: 'sega' })),
+]
 
 // Index : identifiant -> fiche.
 export const charactersById = Object.fromEntries(characters.map((c) => [c.id, c]))

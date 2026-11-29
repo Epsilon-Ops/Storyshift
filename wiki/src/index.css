@@ -1014,3 +1014,65 @@ main.page > * { animation: fadeUp .6s var(--ease) backwards; }
 @keyframes float  { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-9px) rotate(8deg); } }
 @keyframes ping   { 0% { transform: scale(.7); opacity: .8; } 100% { transform: scale(2.4); opacity: 0; } }
 @keyframes nebula { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(50px, -36px, 0) scale(1.08); } }
+
+/* ---------- Lieux : explorateur en dossiers ---------- */
+.explorer { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.5fr); gap: 24px; align-items: start; }
+.tree { list-style: none; margin: 0; padding: 0; }
+.tree-children { list-style: none; margin: 0; padding: 0; }
+.tree-row { display: flex; align-items: center; gap: 4px; padding-left: calc(var(--depth, 0) * 18px); }
+.tree-toggle {
+  width: 22px; height: 26px; flex: none; border: 0; background: none;
+  color: var(--accent); font-size: .95rem; padding: 0;
+}
+.tree-toggle:disabled { visibility: hidden; }
+.tree-name {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+  padding: 7px 10px; border: 0; background: none; color: var(--text-soft);
+  text-align: left; border-radius: 8px; transition: background .2s, color .2s;
+}
+.tree-name:hover { background: rgba(255, 255, 255, .05); color: var(--text); }
+.tree-name.is-active { background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 26%, transparent), transparent); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
+.tree-icon { flex: none; width: 1.4em; text-align: center; }
+.tree-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-type { font-size: .7rem; color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
+.tree-children { border-left: 1px dashed var(--border-strong); margin-left: 11px; }
+
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 14px; font-size: .84rem; }
+.crumbs button { border: 0; background: none; padding: 2px 4px; color: var(--muted); border-radius: 6px; }
+.crumbs button:hover { color: var(--accent); background: rgba(255, 255, 255, .05); }
+.crumbs button[aria-current] { color: var(--text); font-weight: 600; }
+.crumbs__sep { color: var(--accent-2); margin: 0 2px; }
+
+.folder-heading { margin: 22px 0 10px; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.folder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.folder {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  padding: 14px 16px; border: 0; text-align: left;
+  background: rgba(255, 255, 255, .035); clip-path: var(--cut-sm);
+  transition: transform .3s var(--ease), background .3s;
+}
+.folder:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .07); }
+.folder__icon { font-size: 1.4rem; }
+.folder__name { font-family: var(--font-title); font-size: .98rem; }
+
+@media (max-width: 900px) {
+  .explorer { grid-template-columns: 1fr; }
+}
+
+/* ---------- Personnages : sections par média ---------- */
+.media-section { margin-bottom: 44px; }
+.media-head { display: flex; align-items: center; gap: 16px; margin: 0 0 20px; }
+.media-head::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border-strong), transparent); }
+.media-title { margin: 0; font-family: var(--font-title); font-size: 1.5rem; letter-spacing: .04em; color: var(--accent); }
+.media-count { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+
+/* ---------- Personnalité : valeur au-delà de 100 ---------- */
+.badge--over { color: var(--hostile); }
+.spectrum-over { margin: -8px 0 12px; font-size: .8rem; color: var(--hostile); text-align: right; }
+
+/* ---------- Lieux : dossier courant dans l’environnement ---------- */
+.folder.is-here { background: color-mix(in srgb, var(--accent) 20%, rgba(255, 255, 255, .03)); box-shadow: inset 3px 0 0 var(--accent); }
+
+/* Carte : étiquettes visibles pour le lieu, son environnement et au survol uniquement */
+.map-marker .marker-label { opacity: 0; transition: opacity .25s; pointer-events: none; }
+.map-marker.is-near .marker-label, .map-marker.is-active .marker-label, .map-marker:hover .marker-label, .map-marker:focus-visible .marker-label { opacity: 1; }

@@ -1,6 +1,8 @@
 // Personality traits: a spectrum from 0 to 100 (in increments of 5).
 // anchors: milestones at 0 / 25 / 50 / 75 / 100% with the trait name and its meaning.
 // colors: gradient from left (0%) to right (100%).
+// Échelle : la barre va de 0 à 100. Une valeur peut dépasser 100 (ex. 117) : le repère affiché est alors
+// le dernier seuil atteint (ex. 117 atteint le seuil 105). Un repère sans texte (« {} ») est signalé « à rédiger ».
 export const PERSONALITY_GROUPS = [
   { id: 'combat', label: 'Combat', description: 'How the character approaches confrontation and conflict.' },
   { id: 'social', label: 'Social', description: 'How the character relates to and interacts with others.' },
@@ -12,7 +14,6 @@ export const PERSONALITY_GROUPS = [
 
 export const PERSONALITY_DEFS = [
   // COMBAT ----------------------------------------------
-  // ----------------------------------------------
   { // Indecisiveness VS Obstinacy
     key: 'determination',
     label: 'Determination',
@@ -36,15 +37,27 @@ export const PERSONALITY_DEFS = [
     ],
   },
   // COMBAT ----------------------------------------------
-  // ----------------------------------------------
-  { // Passivity VS Aggressiveness
+  { // Passivity VS Berserking
     key: 'aggressiveness',
     label: 'Aggressiveness',
     group: 'combat',
-    colors: ['#20282c', '#460000'],
-    anchors : [
-      {}
-    ]
+    colors: ['#131111', '#4e0000'],
+    anchors: [
+      { at: 0, label: 'Complete Passivity', desc: 'Almost entirely incapable of displaying aggression, even when facing direct threats or serious provocation. Avoids confrontation at all costs, rarely defends personal interests, and may submit to others regardless of how unreasonable their demands are.' },
+      { at: 15, label: 'Extreme Passivity', desc: 'Strongly avoids conflict and confrontation. Rarely expresses anger, resists aggression, or challenges hostile behavior. May tolerate significant mistreatment rather than risk escalating a situation.' },
+      { at: 25, label: 'Strong Passivity', desc: 'Generally reluctant to engage in confrontation. Prefers withdrawal, compromise, or appeasement over assertive responses. Often suppresses frustration and struggles to stand up for personal boundaries.' },
+      { at: 35, label: 'Noticeable Restraint', desc: 'Usually avoids aggressive behavior but can become confrontational when sufficiently provoked. Tends to de-escalate disagreements and may struggle to respond firmly to intimidation or hostility.' },
+      { at: 45, label: 'Mild Passivity', desc: 'Generally calm and non-confrontational. Can defend personal interests when necessary but usually prefers peaceful solutions. May occasionally hesitate to express anger or respond to provocation.' },
+      { at: 50, label: 'Moderate Aggressiveness', desc: 'Displays a balanced level of aggression. Can remain peaceful and cooperative while being capable of confrontation when circumstances demand it. Understands the difference between necessary assertiveness and unnecessary hostility.' },
+      { at: 65, label: 'Assertive Aggressiveness', desc: 'Comfortable confronting opposition and defending personal interests. Responds firmly to threats, challenges, and provocation. Willing to use intimidation or force when considered necessary, but generally retains emotional control.' },
+      { at: 75, label: 'Strong Aggressiveness', desc: 'Highly confrontational and competitive. Rarely backs down from challenges and readily responds to hostility with hostility. Displays intense anger when provoked and may prefer direct confrontation over negotiation. Usually retains enough self-control to act deliberately.' },
+      { at: 82, label: 'Emerging Berserking', desc: 'Increasingly prone to emotional escalation and aggressive reactions. Provocation can trigger disproportionate anger, making it difficult to disengage from confrontations. May become fixated on retaliation rather than resolving the original conflict.' },
+      { at: 88, label: 'Pronounced Berserking', desc: 'Frequently struggles to control aggressive impulses once anger takes hold. Can become excessively hostile, intimidating, and destructive during confrontations. Rational judgment deteriorates under emotional pressure, and consequences become less important than expressing aggression.' },
+      { at: 97, label: 'Extreme Berserking', desc: 'Aggression becomes overwhelming and exceptionally difficult to regulate. Minor provocations may trigger explosive reactions. The individual may disregard personal safety, social consequences, and the well-being of others while consumed by anger. De-escalation becomes extremely difficult once an aggressive episode begins.' },
+      { at: 105, label: 'Uncontrollable Rage', desc: 'Aggressive impulses almost completely overwhelm rational restraint during episodes of anger. The individual may lose awareness of proportionality, react violently to perceived opposition, and continue escalating conflicts despite severe consequences. Little consideration is given to whether aggression is justified or necessary.' },
+      { at: 118, label: 'Frenzied Rage', desc: 'Aggression becomes an all-consuming state during which ordinary emotional and behavioral restraints are largely abandoned. The individual may perceive nearly every obstacle or opposing presence as a threat requiring an aggressive response. Reasoning, negotiation, and self-preservation become severely impaired.' },
+      { at: 138, label: 'Absolute Rage', desc: 'Aggression reaches an extreme state of near-total behavioral domination. No meaningful capacity for emotional restraint remains during the relevant episode. The individual continues escalating regardless of danger, consequences, or the possibility of catastrophic harm to themselves or others.' },
+    ],
   },
   { // Cowardice VS Recklessness
     key: 'bravery',
@@ -93,7 +106,6 @@ export const PERSONALITY_DEFS = [
   },
 
   // BEHAVIOR ----------------------------------------------
-  // ----------------------------------------------
   { // Indulgence VS Rigidity
     key: 'discipline',
     label: 'Discipline',
@@ -222,7 +234,6 @@ export const PERSONALITY_DEFS = [
   },
 
   // MORAL ----------------------------------------------
-  // ----------------------------------------------
   { // Dastardliness VS Martyrdom 
     key: 'heroism',
     label: 'Heroism',
@@ -351,7 +362,6 @@ export const PERSONALITY_DEFS = [
   },
 
   // SOCIAL ----------------------------------------------
-  // ----------------------------------------------
   { // Indifference vs Hyperempathy
     key: 'empathy',
     label: 'Empathy',
@@ -462,7 +472,6 @@ export const PERSONALITY_DEFS = [
   },
 
   // PERSONAL ----------------------------------------------
-  // ----------------------------------------------
   { // Hate vs Obssession
     key: 'love',
     label: 'Love',

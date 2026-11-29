@@ -27,10 +27,7 @@ export default {
     aggressiveness: '?',
     bravery: '?',
     discipline: '?',
-    resilience: '?',
     instinct: '?',
-    temerity: '?',
-    daringness: '?',
     heroism: '?',
     grit: '?',
 
@@ -40,8 +37,6 @@ export default {
     assertiveness: '?',
     loyalty: '?',
     sociability: '?',
-    positivity: '?',
-    encouragement: '?',
     courtesy: '?',
     care: '?',
     love: '?',
@@ -51,13 +46,7 @@ export default {
     patience: '?',
     adaptability: '?',
     determination: '?',
-    spontaneity: '?',
-    flexibility: '?',
-    initiative: '?',
     ambition: '?',
-    self_control: '?',
-    open_mindedness: '?',
-    persistence: '?',
     faith: '?',
     confidence: '?',
     hope: '?',
@@ -81,23 +70,42 @@ export default {
     mercy: '?',
     humility: '?',
     tolerance: '?',
-    hate: '?'
   },
   history:
     "???",
   relationships: [
-    { with: 'sega_tails_modern', type: 'Alliée', description: 'Compagnon de toujours, il court à ses côtés sur chaque mission.' },
-    { with: 'sega_amy_modern', type: 'Amie', description: 'Elle le poursuit depuis des années, et il l’apprécie sans jamais vraiment l’admettre.' },
-    { with: 'sega_knuckles_modern', type: 'Rivale', description: 'Leurs duels finissent souvent en bagarre sur le sol d’une île.' },
-    { with: 'sega_shadow_modern', type: 'Rival', description: 'Un miroir sombre qui ne supporte pas d’être comparé à lui.' },
-    { with: 'sega_metal_sonic_modern', type: 'Ennemi', description: 'Une copie mécanique qui le défie sans relâche.' },
+    {
+      with: 'sega_tails_modern',
+      type: 'Meilleur ami',
+      description: "Tails a suivi Sonic comme une idole dès le jour où il l’a vu filer à travers Station Square. Il a bricolé le Tornado pour pouvoir le rejoindre dans les airs, et Sonic le considère comme un frère. Ils se taquinent sans cesse, mais c’est sur Tails qu’il compte le plus.",
+    },
+    {
+      with: 'sega_amy_modern',
+      type: 'Amie',
+      description: 'Elle le poursuit depuis des années, et il l’apprécie sans jamais vraiment l’admettre. Elle est l’une des rares à le ralentir pour un café.',
+    },
+    {
+      with: 'sega_knuckles_modern',
+      type: 'Rivale',
+      description: 'Leurs duels finissent souvent en bagarre sur le sol d’une île. Ils se respectent, mais aucun ne veut l’admettre devant l’autre.',
+    },
+    {
+      with: 'sega_shadow_modern',
+      type: 'Rival',
+      description: 'Un miroir sombre qui ne supporte pas d’être comparé à lui. Leur rivalité tourne souvent à la course, et jamais à la fin.',
+    },
+    {
+      with: 'sega_metal_sonic_modern',
+      type: 'Ennemi',
+      description: 'Une copie mécanique qui le défie sans relâche. Chaque affrontement est une question de vitesse et de nerfs.',
+    },
   ],
   /*relationships: [
     { with: 'kael', type: 'Alliée', description: 'Ancien partenaire de patrouille, devenu un allié de confiance malgré leurs désaccords.' },
     { with: 'serov', type: 'Ennemie', description: 'Serov a orchestré les expériences qui ont tué son mentor.' },
     { with: 'mira', type: 'Contact', description: 'Lui achète des informations sur les mouvements de La Faille.' },
   ],*/
-  locations: ['???'],
+  locations: ['station-square', 'emerald-coast'],
   objects: ['???'],
   abilities: [
     {
@@ -118,12 +126,15 @@ export default {
   ],
   arcs: [
     {
-      id: '???',
-      title: '???',
-      dateLabel: '???',
-      summary: '???',
+      id: 'sa-dx',
+      title: 'Sonic Adventure DX',
+      dateLabel: 'Époque Mobius',
+      summary: 'Une flotte engloutit Station Square. Sonic affronte Chaos 0, croise Tails échoué sur la plage, puis part le chercher à travers la Côte d’Émeraude.',
       steps: [
-        {}
+        { id: 'sa1', dateLabel: 'Jour 1', kind: 'scene', title: 'Station Square engloutie', description: 'La flotte du Dr. Eggman recouvre Station Square. Les rues se vident, la ville disparaît sous l’ombre des navires.' },
+        { id: 'sa2', dateLabel: 'Jour 1', kind: 'combat', result: 'Victoire', title: 'Modern Sonic contre Chaos 0', description: 'Un duel 1 contre 1 classique. Sonic remporte le combat face à Chaos 0.' },
+        { id: 'sa3', dateLabel: 'Jour 2', kind: 'scene', title: 'Tails s’écrase sur la plage', description: 'En pleine course, Sonic croise Modern Tails dont l’appareil s’écrase sur le sable.' },
+        { id: 'sa4', dateLabel: 'Jour 2', kind: 'voyage', title: 'Stage : Côte d’Émeraude', description: 'Objectif : retrouver Tails. Sonic traverse falaises et ruines de la Côte d’Émeraude avant que la flotte ne prenne le contrôle du littoral.' },
       ],
     },
   ],
