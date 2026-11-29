@@ -1,5 +1,5 @@
 // type : 'Artefact' | 'Arme' | 'Consommable' | 'Défense'
-// bonuses : stats accordées au porteur (clés de STAT_LABELS).
+// bonuses : stats accordées au porteur (clés de data/stats.js).
 export const objects = [
   {
     id: 'cristal-echo',
@@ -8,9 +8,9 @@ export const objects = [
     type: 'Artefact',
     rarity: 'Légendaire',
     description: 'Fragment de La Faille qui amplifie les flux lumineux de son porteur. Il réagit aux déchirures dimensionnelles.',
-    bonuses: { power: 15, intelligence: 5 },
+    bonuses: { attack_potency: 15, general_intelligence: 5 },
     consumable: false,
-    holder: 'aria',
+    holder: 'pecan',
     locations: ['la-faille'],
     importance: "Clé de l'intrigue : Serov le cherche pour ouvrir une faille stable.",
   },
@@ -21,9 +21,10 @@ export const objects = [
     type: 'Arme',
     rarity: 'Rare',
     description: 'Lame en alliage gravé, forgée pour la Garde. Elle conserve sa tranche même après des chocs violents.',
-    bonuses: { strength: 10, speed: 5 },
+    bonuses: { striking_strength: 10, combat_speed: 5 },
     consumable: false,
-    holder: 'kael',
+    holder: '',
+    // holder: 'kael',
     locations: ['laboratoire-serov'],
     importance: "Peut changer l'issue d'un combat au corps à corps, car elle ignore une partie de la défense adverse.",
   },
@@ -37,7 +38,8 @@ export const objects = [
     bonuses: { endurance: 10 },
     consumable: true,
     charges: 3,
-    holder: 'kael',
+    holder: '',
+    // holder: 'kael',
     locations: ['neo-kyrin'],
     importance: 'Utile pour tenir les longs combats, mais épuise le corps à long terme.',
   },

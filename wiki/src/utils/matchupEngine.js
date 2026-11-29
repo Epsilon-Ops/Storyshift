@@ -1,16 +1,17 @@
 import { tierIndex } from './tiers.js'
-import { statScore } from './stats.js'
+import { statScore, hasStat } from './stats.js'
 
 /**
  * Moteur de simulation de matchups.
  * Chaque scénario définit un profil d’attaque et de défense : pondérations sur les stats
  * (converties en score 0-100 par statScore) et sur la personnalité (0-100).
  * Les camps sont des listes : 1v1, 1vN, Nv1 et NvN passent par le même calcul.
+ * Les clés de stats sont celles de data/stats.js ; les clés de personnalité celles de data/personality.js.
  */
 
 const COMBAT = {
-  stats: { strength: 0.25, speed: 0.2, durability: 0.2, power: 0.25, intelligence: 0.1 },
-  personality: { courage: 0.05 },
+  stats: { striking_strength: 0.25, combat_speed: 0.2, durability: 0.2, attack_potency: 0.25, general_intelligence: 0.1 },
+  personality: { bravery: 0.05 },
 }
 
 export const SCENARIOS = [
@@ -26,32 +27,32 @@ export const SCENARIOS = [
     id: 'pvp',
     label: 'PvP (combat sans intention de tuer)',
     interruptible: true,
-    attack: { stats: { speed: 0.2, intelligence: 0.25, endurance: 0.25, power: 0.15, strength: 0.15 }, personality: { cunning: 0.1 } },
-    defense: { stats: { speed: 0.2, intelligence: 0.25, endurance: 0.25, power: 0.15, strength: 0.15 }, personality: { cunning: 0.1 } },
+    attack: { stats: { combat_speed: 0.2, general_intelligence: 0.25, endurance: 0.25, attack_potency: 0.15, striking_strength: 0.15 }, personality: { cunning: 0.1 } },
+    defense: { stats: { combat_speed: 0.2, general_intelligence: 0.25, endurance: 0.25, attack_potency: 0.15, striking_strength: 0.15 }, personality: { cunning: 0.1 } },
     outcomes: ['Victoire de {A} aux points', 'Victoire de {B} aux points'],
   },
   {
     id: 'escape',
     label: "Fuite face à l’autre",
     interruptible: false,
-    attack: { stats: { speed: 0.5, intelligence: 0.3, endurance: 0.2 }, personality: { cunning: 0.1 } },
-    defense: { stats: { speed: 0.4, intelligence: 0.2, endurance: 0.2, power: 0.2 } },
+    attack: { stats: { movement_speed: 0.5, general_intelligence: 0.3, endurance: 0.2 }, personality: { cunning: 0.1 } },
+    defense: { stats: { movement_speed: 0.4, general_intelligence: 0.2, endurance: 0.2, attack_potency: 0.2 } },
     outcomes: ['{A} parvient à fuir', '{B} rattrape {A}'],
   },
   {
     id: 'incapacitation',
     label: "Incapacitation de l’autre",
     interruptible: false,
-    attack: { stats: { power: 0.35, strength: 0.25, speed: 0.2, endurance: 0.2 } },
-    defense: { stats: { durability: 0.4, endurance: 0.3, power: 0.3 } },
+    attack: { stats: { attack_potency: 0.35, striking_strength: 0.25, combat_speed: 0.2, endurance: 0.2 } },
+    defense: { stats: { durability: 0.4, endurance: 0.3, attack_potency: 0.3 } },
     outcomes: ['{A} met {B} hors de combat', '{B} tient et résiste'],
   },
   {
     id: 'conviction',
     label: "Conviction de l’autre",
     interruptible: false,
-    attack: { stats: { intelligence: 0.4 }, personality: { empathy: 0.3, cunning: 0.3 } },
-    defense: { stats: { intelligence: 0.3 }, personality: { courage: 0.4, cunning: 0.3 } },
+    attack: { stats: { general_intelligence: 0.4 }, personality: { empathy: 0.3, cunning: 0.3 } },
+    defense: { stats: { general_intelligence: 0.3 }, personality: { bravery: 0.4, cunning: 0.3 } },
     outcomes: ['{A} convainc {B}', '{B} reste sur ses positions'],
   },
 ]
@@ -61,10 +62,12 @@ const TIER_STEP = 5      // points de valeur accordés par palier d’écart
 
 const sigmoid = (x) => 1 / (1 + Math.exp(-x))
 
+const num = (x, fallback) => (typeof x === 'number' && Number.isFinite(x) ? x : fallback)
+
 const profileValue = (c, profile) => {
   let v = 0
-  for (const [k, w] of Object.entries(profile.stats ?? {})) v += statScore(k, c.stats?.[k] ?? 0) * w
-  for (const [k, w] of Object.entries(profile.personality ?? {})) v += (c.personality?.[k] ?? 50) * w
+  for (const [k, w] of Object.entries(profile.stats ?? {})) v += statScore(k, num(c.stats?.[k], 0)) * w
+  for (const [k, w] of Object.entries(profile.personality ?? {})) v += num(c.personality?.[k], 50) * w
   return v
 }
 
@@ -77,6 +80,15 @@ const teamValue = (team, profile) => {
 const maxTier = (team) => Math.max(...team.map((c) => tierIndex(c.tier)))
 const names = (team) => team.map((c) => c.firstName).join(' & ')
 const fill = (text, a, b) => text.replaceAll('{A}', names(a)).replaceAll('{B}', names(b))
+
+// Vérifie que toutes les clés de stats d’un profil existent (utile en développement).
+export function checkProfiles() {
+  const bad = []
+  for (const s of SCENARIOS) for (const side of [s.attack, s.defense]) {
+    for (const k of Object.keys(side.stats ?? {})) if (!hasStat(k)) bad.push(`${s.id}: ${k}`)
+  }
+  return bad
+}
 
 /**
  * Pour chaque scénario : pourcentages de réussite de A, de B et d’interruption (aPct + bPct + interrupt = 100).

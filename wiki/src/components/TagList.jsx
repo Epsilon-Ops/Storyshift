@@ -4,8 +4,8 @@ export default function TagList({ title, items }) {
     <div className="tag-block">
       <h3>{title}</h3>
       <div className="tags">
-        {items.map((item) => (
-          <span key={item} className="tag">{item}</span>
+        {items.map((item, i) => (
+          <span key={`${i}-${item}`} className="tag">{item}</span>
         ))}
       </div>
     </div>

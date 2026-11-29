@@ -1,4 +1,7 @@
 // x / y : position en pourcentage sur la carte.
+
+import { characters } from "../characters";
+
 // parent : id du lieu englobant (ou null).
 export const locations = [
   {
@@ -9,7 +12,8 @@ export const locations = [
     x: 50,
     y: 45,
     description: 'Monde tempéré couvert de mégapoles, berceau des conflits qui opposent la Garde et les laboratoires privés.',
-    characters: ['aria', 'kael', 'serov'],
+    characters: [],
+    //characters: ['pecan', 'kael', 'serov'],
     events: ['chute-helios', 'bataille-neo-kyrin'],
     objects: [],
   },
@@ -21,7 +25,8 @@ export const locations = [
     x: 36,
     y: 60,
     description: "Capitale verticale de 40 millions d'habitants, bâtie autour de la Tour Hélios.",
-    characters: ['aria', 'kael'],
+    characters: [],
+    // characters: ['pecan', 'kael'],
     events: ['chute-helios', 'bataille-neo-kyrin'],
     objects: [],
   },
@@ -33,7 +38,8 @@ export const locations = [
     x: 30,
     y: 48,
     description: 'Gratte-ciel de 900 mètres qui servait de relais énergétique. Partiellement détruit lors de sa chute.',
-    characters: ['serov'],
+    characters: [],
+    //characters: ['serov'],
     events: ['chute-helios'],
     objects: [],
   },
@@ -45,7 +51,8 @@ export const locations = [
     x: 68,
     y: 70,
     description: "Installation souterraine isolée où Kael a été détenu. Les salles d'expérience sont toujours scellées.",
-    characters: ['serov', 'kael'],
+    characters: [],
+    //characters: ['serov', 'kael'],
     events: ['ouverture-faille', 'evasion-kael'],
     objects: [],
   },
@@ -57,7 +64,8 @@ export const locations = [
     x: 82,
     y: 20,
     description: "Dimension parallèle instable, accessible par des déchirures dans le tissu de l'espace. Elle émet une énergie lumineuse qui attire les convoitises.",
-    characters: ['aria', 'serov'],
+    characters: [],
+    //characters: ['pecan', 'serov'],
     events: ['ouverture-faille'],
     objects: ['cristal-echo'],
   },

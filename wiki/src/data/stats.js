@@ -11,12 +11,348 @@ export const STAT_GROUPS = [
 ]
 
 const LEVELS = [
-  { tier: '10-C', name: 'Humain' },
-  { tier: '9-C', name: 'Surhumain' },
-  { tier: '8-B', name: 'Bâtiment' },
-  { tier: '7-B', name: 'Petite Montagne' },
-  { tier: '6-B', name: 'Grande Montagne' },
-]
+  { tier: 'N/A', name: 'Null' },
+  { tier: 'Bottom HE', name: '' },
+  { tier: 'Low HE', name: '' },
+  { tier: 'Mid HE', name: '' },
+  { tier: 'High HE', name: '' },
+  { tier: 'Top HE', name: '' },
+
+  { tier: 'Bottom HD', name: '' },
+  { tier: 'Low HD', name: '' },
+  { tier: 'Mid HD', name: '' },
+  { tier: 'High HD', name: '' },
+  { tier: 'Top HD', name: '' },
+
+  { tier: 'Bottom HC', name: '' },
+  { tier: 'Low HC', name: '' },
+  { tier: 'Mid HC', name: '' },
+  { tier: 'High HC', name: '' },
+  { tier: 'Top HC', name: '' },
+
+  { tier: 'Bottom HB', name: '' },
+  { tier: 'Low HB', name: '' },
+  { tier: 'Mid HB', name: '' },
+  { tier: 'High HB', name: '' },
+  { tier: 'Top HB', name: '' },
+
+  { tier: 'Bottom HA', name: '' },
+  { tier: 'Low HA', name: '' },
+  { tier: 'Mid HA', name: '' },
+  { tier: 'High HA', name: '' },
+  { tier: 'Top HA', name: '' },
+
+  // Tier 10
+  { tier: 'Bottom 10E', name: '' },
+  { tier: 'Low 10E', name: '' },
+  { tier: 'Mid 10E', name: '' },
+  { tier: 'High 10E', name: '' },
+  { tier: 'Top 10E', name: '' },
+
+  { tier: 'Bottom 10D', name: '' },
+  { tier: 'Low 10D', name: '' },
+  { tier: 'Mid 10D', name: '' },
+  { tier: 'High 10D', name: '' },
+  { tier: 'Top 10D', name: '' },
+
+  { tier: 'Bottom 10C', name: 'Human' },
+  { tier: 'Low 10C', name: '' },
+  { tier: 'Mid 10C', name: '' },
+  { tier: 'High 10C', name: '' },
+  { tier: 'Top 10C', name: '' },
+
+  { tier: 'Bottom 10B', name: '' },
+  { tier: 'Low 10B', name: '' },
+  { tier: 'Mid 10B', name: '' },
+  { tier: 'High 10B', name: '' },
+  { tier: 'Top 10B', name: '' },
+
+  { tier: 'Bottom 10A', name: '' },
+  { tier: 'Low 10A', name: '' },
+  { tier: 'Mid 10A', name: '' },
+  { tier: 'High 10A', name: '' },
+  { tier: 'Top 10A', name: '' },
+
+  // Tier 9
+  { tier: 'Bottom 9E', name: '' },
+  { tier: 'Low 9E', name: '' },
+  { tier: 'Mid 9E', name: '' },
+  { tier: 'High 9E', name: '' },
+  { tier: 'Top 9E', name: '' },
+
+  { tier: 'Bottom 9D', name: '' },
+  { tier: 'Low 9D', name: '' },
+  { tier: 'Mid 9D', name: '' },
+  { tier: 'High 9D', name: '' },
+  { tier: 'Top 9D', name: '' },
+
+  { tier: 'Bottom 9C', name: '' },
+  { tier: 'Low 9C', name: '' },
+  { tier: 'Mid 9C', name: '' },
+  { tier: 'High 9C', name: '' },
+  { tier: 'Top 9C', name: '' },
+
+  { tier: 'Bottom 9B', name: '' },
+  { tier: 'Low 9B', name: '' },
+  { tier: 'Mid 9B', name: '' },
+  { tier: 'High 9B', name: '' },
+  { tier: 'Top 9B', name: '' },
+
+  { tier: 'Bottom 9A', name: '' },
+  { tier: 'Low 9A', name: '' },
+  { tier: 'Mid 9A', name: '' },
+  { tier: 'High 9A', name: '' },
+  { tier: 'Top 9A', name: '' },
+
+  // Tier 8
+  { tier: 'Bottom 8E', name: '' },
+  { tier: 'Low 8E', name: '' },
+  { tier: 'Mid 8E', name: '' },
+  { tier: 'High 8E', name: '' },
+  { tier: 'Top 8E', name: '' },
+
+  { tier: 'Bottom 8D', name: '' },
+  { tier: 'Low 8D', name: '' },
+  { tier: 'Mid 8D', name: '' },
+  { tier: 'High 8D', name: '' },
+  { tier: 'Top 8D', name: '' },
+
+  { tier: 'Bottom 8C', name: '' },
+  { tier: 'Low 8C', name: '' },
+  { tier: 'Mid 8C', name: '' },
+  { tier: 'High 8C', name: '' },
+  { tier: 'Top 8C', name: '' },
+
+  { tier: 'Bottom 8B', name: '' },
+  { tier: 'Low 8B', name: '' },
+  { tier: 'Mid 8B', name: '' },
+  { tier: 'High 8B', name: '' },
+  { tier: 'Top 8B', name: '' },
+
+  { tier: 'Bottom 8A', name: '' },
+  { tier: 'Low 8A', name: '' },
+  { tier: 'Mid 8A', name: '' },
+  { tier: 'High 8A', name: '' },
+  { tier: 'Top 8A', name: '' },
+
+  // Tier 7
+  { tier: 'Bottom 7E', name: '' },
+  { tier: 'Low 7E', name: '' },
+  { tier: 'Mid 7E', name: '' },
+  { tier: 'High 7E', name: '' },
+  { tier: 'Top 7E', name: '' },
+
+  { tier: 'Bottom 7D', name: '' },
+  { tier: 'Low 7D', name: '' },
+  { tier: 'Mid 7D', name: '' },
+  { tier: 'High 7D', name: '' },
+  { tier: 'Top 7D', name: '' },
+
+  { tier: 'Bottom 7C', name: '' },
+  { tier: 'Low 7C', name: '' },
+  { tier: 'Mid 7C', name: '' },
+  { tier: 'High 7C', name: '' },
+  { tier: 'Top 7C', name: '' },
+
+  { tier: 'Bottom 7B', name: '' },
+  { tier: 'Low 7B', name: '' },
+  { tier: 'Mid 7B', name: '' },
+  { tier: 'High 7B', name: '' },
+  { tier: 'Top 7B', name: '' },
+
+  { tier: 'Bottom 7A', name: '' },
+  { tier: 'Low 7A', name: '' },
+  { tier: 'Mid 7A', name: '' },
+  { tier: 'High 7A', name: '' },
+  { tier: 'Top 7A', name: '' },
+
+  // Tier 6
+  { tier: 'Bottom 6E', name: '' },
+  { tier: 'Low 6E', name: '' },
+  { tier: 'Mid 6E', name: '' },
+  { tier: 'High 6E', name: '' },
+  { tier: 'Top 6E', name: '' },
+
+  { tier: 'Bottom 6D', name: '' },
+  { tier: 'Low 6D', name: '' },
+  { tier: 'Mid 6D', name: '' },
+  { tier: 'High 6D', name: '' },
+  { tier: 'Top 6D', name: '' },
+
+  { tier: 'Bottom 6C', name: '' },
+  { tier: 'Low 6C', name: '' },
+  { tier: 'Mid 6C', name: '' },
+  { tier: 'High 6C', name: '' },
+  { tier: 'Top 6C', name: '' },
+
+  { tier: 'Bottom 6B', name: '' },
+  { tier: 'Low 6B', name: '' },
+  { tier: 'Mid 6B', name: '' },
+  { tier: 'High 6B', name: '' },
+  { tier: 'Top 6B', name: '' },
+
+  { tier: 'Bottom 6A', name: '' },
+  { tier: 'Low 6A', name: '' },
+  { tier: 'Mid 6A', name: '' },
+  { tier: 'High 6A', name: '' },
+  { tier: 'Top 6A', name: '' },
+
+  // Tier 5
+  { tier: 'Bottom 5E', name: '' },
+  { tier: 'Low 5E', name: '' },
+  { tier: 'Mid 5E', name: '' },
+  { tier: 'High 5E', name: '' },
+  { tier: 'Top 5E', name: '' },
+
+  { tier: 'Bottom 5D', name: '' },
+  { tier: 'Low 5D', name: '' },
+  { tier: 'Mid 5D', name: '' },
+  { tier: 'High 5D', name: '' },
+  { tier: 'Top 5D', name: '' },
+
+  { tier: 'Bottom 5C', name: '' },
+  { tier: 'Low 5C', name: '' },
+  { tier: 'Mid 5C', name: '' },
+  { tier: 'High 5C', name: '' },
+  { tier: 'Top 5C', name: '' },
+
+  { tier: 'Bottom 5B', name: '' },
+  { tier: 'Low 5B', name: '' },
+  { tier: 'Mid 5B', name: '' },
+  { tier: 'High 5B', name: '' },
+  { tier: 'Top 5B', name: '' },
+
+  { tier: 'Bottom 5A', name: '' },
+  { tier: 'Low 5A', name: '' },
+  { tier: 'Mid 5A', name: '' },
+  { tier: 'High 5A', name: '' },
+  { tier: 'Top 5A', name: '' },
+
+  // Tier 4
+  { tier: 'Bottom 4E', name: '' },
+  { tier: 'Low 4E', name: '' },
+  { tier: 'Mid 4E', name: '' },
+  { tier: 'High 4E', name: '' },
+  { tier: 'Top 4E', name: '' },
+
+  { tier: 'Bottom 4D', name: '' },
+  { tier: 'Low 4D', name: '' },
+  { tier: 'Mid 4D', name: '' },
+  { tier: 'High 4D', name: '' },
+  { tier: 'Top 4D', name: '' },
+
+  { tier: 'Bottom 4C', name: '' },
+  { tier: 'Low 4C', name: '' },
+  { tier: 'Mid 4C', name: '' },
+  { tier: 'High 4C', name: '' },
+  { tier: 'Top 4C', name: '' },
+
+  { tier: 'Bottom 4B', name: '' },
+  { tier: 'Low 4B', name: '' },
+  { tier: 'Mid 4B', name: '' },
+  { tier: 'High 4B', name: '' },
+  { tier: 'Top 4B', name: '' },
+
+  { tier: 'Bottom 4A', name: '' },
+  { tier: 'Low 4A', name: '' },
+  { tier: 'Mid 4A', name: '' },
+  { tier: 'High 4A', name: '' },
+  { tier: 'Top 4A', name: '' },
+
+  // Tier 3
+  { tier: 'Bottom 3E', name: '' },
+  { tier: 'Low 3E', name: '' },
+  { tier: 'Mid 3E', name: '' },
+  { tier: 'High 3E', name: '' },
+  { tier: 'Top 3E', name: '' },
+
+  { tier: 'Bottom 3D', name: '' },
+  { tier: 'Low 3D', name: '' },
+  { tier: 'Mid 3D', name: '' },
+  { tier: 'High 3D', name: '' },
+  { tier: 'Top 3D', name: '' },
+
+  { tier: 'Bottom 3C', name: '' },
+  { tier: 'Low 3C', name: '' },
+  { tier: 'Mid 3C', name: '' },
+  { tier: 'High 3C', name: '' },
+  { tier: 'Top 3C', name: '' },
+
+  { tier: 'Bottom 3B', name: '' },
+  { tier: 'Low 3B', name: '' },
+  { tier: 'Mid 3B', name: '' },
+  { tier: 'High 3B', name: '' },
+  { tier: 'Top 3B', name: '' },
+
+  { tier: 'Bottom 3A', name: '' },
+  { tier: 'Low 3A', name: '' },
+  { tier: 'Mid 3A', name: '' },
+  { tier: 'High 3A', name: '' },
+  { tier: 'Top 3A', name: '' },
+
+  // Tier 2
+  { tier: 'Bottom 2E', name: '' },
+  { tier: 'Low 2E', name: '' },
+  { tier: 'Mid 2E', name: '' },
+  { tier: 'High 2E', name: '' },
+  { tier: 'Top 2E', name: '' },
+
+  { tier: 'Bottom 2D', name: '' },
+  { tier: 'Low 2D', name: '' },
+  { tier: 'Mid 2D', name: '' },
+  { tier: 'High 2D', name: '' },
+  { tier: 'Top 2D', name: '' },
+
+  { tier: 'Bottom 2C', name: '' },
+  { tier: 'Low 2C', name: '' },
+  { tier: 'Mid 2C', name: '' },
+  { tier: 'High 2C', name: '' },
+  { tier: 'Top 2C', name: '' },
+
+  { tier: 'Bottom 2B', name: '' },
+  { tier: 'Low 2B', name: '' },
+  { tier: 'Mid 2B', name: '' },
+  { tier: 'High 2B', name: '' },
+  { tier: 'Top 2B', name: '' },
+
+  { tier: 'Bottom 2A', name: '' },
+  { tier: 'Low 2A', name: '' },
+  { tier: 'Mid 2A', name: '' },
+  { tier: 'High 2A', name: '' },
+  { tier: 'Top 2A', name: '' },
+
+  // Tier 1
+  { tier: 'Bottom 1E', name: '' },
+  { tier: 'Low 1E', name: '' },
+  { tier: 'Mid 1E', name: '' },
+  { tier: 'High 1E', name: '' },
+  { tier: 'Top 1E', name: '' },
+
+  { tier: 'Bottom 1D', name: '' },
+  { tier: 'Low 1D', name: '' },
+  { tier: 'Mid 1D', name: '' },
+  { tier: 'High 1D', name: '' },
+  { tier: 'Top 1D', name: '' },
+
+  { tier: 'Bottom 1C', name: '' },
+  { tier: 'Low 1C', name: '' },
+  { tier: 'Mid 1C', name: '' },
+  { tier: 'High 1C', name: '' },
+  { tier: 'Top 1C', name: '' },
+
+  { tier: 'Bottom 1B', name: '' },
+  { tier: 'Low 1B', name: '' },
+  { tier: 'Mid 1B', name: '' },
+  { tier: 'High 1B', name: '' },
+  { tier: 'Top 1B', name: '' },
+
+  { tier: 'Bottom 1A', name: '' },
+  { tier: 'Low 1A', name: '' },
+  { tier: 'Mid 1A', name: '' },
+  { tier: 'High 1A', name: '' },
+  { tier: 'Top 1A', name: '' },
+];
+
 
 // upperBounds : bornes hautes incluses des 4 premières catégories.
 // La 5e catégorie est ouverte (Infinity).

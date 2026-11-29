@@ -1,40 +1,49 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { getAbility } from '../data/abilities.js'
 import Icon from './Icon.jsx'
 
 // Tags qui masquent une capacité sur la fiche (elle reste consultable par ailleurs).
 const HIDDEN_TAGS = ['secret']
 
-// Liste des capacités d’un personnage, filtrable par tag.
-export default function AbilitiesSection({ character, onOpen }) {
+// Capacités d’une forme, filtrables par tag. Cliquer sur une carte la sélectionne (détail affiché dessous).
+export default function AbilitiesSection({ abilities, selectedId, onSelect }) {
   const [tag, setTag] = useState(null)
-  const shown = character.abilities.filter((a) => !a.tags.some((t) => HIDDEN_TAGS.includes(t)))
-  const tags = [...new Set(shown.flatMap((a) => a.tags))]
+
+  const shown = useMemo(
+    () => abilities.filter((a) => !a.tags.some((t) => HIDDEN_TAGS.includes(t))),
+    [abilities],
+  )
+  const tags = useMemo(() => [...new Set(shown.flatMap((a) => a.tags))], [shown])
   const visible = shown.filter((a) => !tag || a.tags.includes(tag))
 
   return (
     <>
-      <div className="filters">
-        <button className={!tag ? 'active' : ''} onClick={() => setTag(null)}>Tous</button>
+      <div className="seg seg--chips" role="group" aria-label="Filtrer par tag">
+        <button className={!tag ? 'is-on' : ''} aria-pressed={!tag} onClick={() => setTag(null)}>Tous</button>
         {tags.map((t) => (
-          <button key={t} className={tag === t ? 'active' : ''} onClick={() => setTag(t)}>
+          <button key={t} className={tag === t ? 'is-on' : ''} aria-pressed={tag === t} onClick={() => setTag(t)}>
             {t}
           </button>
         ))}
       </div>
-      <div className="card-grid">
+
+      <div className="ability-grid">
         {visible.map((a) => {
           const info = getAbility(a.id)
+          const on = a.id === selectedId
           return (
-            <button key={a.id} className="card" onClick={() => onOpen(a.id)}>
-              <Icon name={info.icon} size={36} />
-              <h3>{info.name}</h3>
+            <button
+              key={a.id}
+              className={`ability-card ${on ? 'is-selected' : ''}`}
+              aria-pressed={on}
+              onClick={() => onSelect(a.id)}
+            >
+              <Icon name={info.icon} size={30} />
+              <span className="ability-card__name">{info.name}</span>
               <span className="muted small">{info.summary}</span>
-              <div className="tags">
-                {a.tags.map((t) => (
-                  <span key={t} className="tag small">{t}</span>
-                ))}
-              </div>
+              <span className="tags">
+                {a.tags.map((t, i) => <span key={`${i}-${t}`} className="tag small">{t}</span>)}
+              </span>
             </button>
           )
         })}

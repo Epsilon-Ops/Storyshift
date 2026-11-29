@@ -1,4 +1,7 @@
 // kind : 'majeur' | 'combat' | 'scene' | 'voyage' (sert au filtre et à la couleur).
+
+import { characters } from "../characters";
+
 // scale : portée de l'événement. year : tri chronologique.
 export const events = [
   {
@@ -11,7 +14,8 @@ export const events = [
     description:
       "Une surcharge dans le réacteur de la Tour Hélios provoque l'effondrement d'une partie de Néo-Kyrin. Le bilan humain est lourd, et la faille spatiale apparaît pour la première fois.",
     locations: ['tour-helios', 'neo-kyrin', 'eryos'],
-    characters: ['serov'],
+    characters: [],
+    // characters: ['serov'],
     objects: [],
   },
   {
@@ -24,7 +28,8 @@ export const events = [
     description:
       "Serov tente de stabiliser une déchirure dans l'espace-temps depuis son laboratoire. L'expérience réussit partiellement, et la lumière qui en sort emporte Aria dans l'autre dimension.",
     locations: ['laboratoire-serov', 'la-faille'],
-    characters: ['serov', 'aria'],
+    characters: [],
+    // characters: ['serov', 'pecan'],
     objects: ['cristal-echo'],
   },
   {
@@ -37,7 +42,8 @@ export const events = [
     description:
       "Kael tue deux gardes avec une lame improvisée, traverse les couloirs scellés du laboratoire et atteint la sortie avant l'activation des protocoles de confinement.",
     locations: ['laboratoire-serov'],
-    characters: ['kael', 'serov'],
+    characters: [],
+    // characters: ['kael', 'serov'],
     objects: ['lame-morrow'],
   },
   {
@@ -50,7 +56,8 @@ export const events = [
     description:
       "Aria, Kael et une escouade de la Garde affrontent les créatures de La Faille et les mercenaires de Serov dans les rues de la capitale. Trois quartiers sont détruits avant la fin des combats.",
     locations: ['neo-kyrin'],
-    characters: ['aria', 'kael', 'serov'],
+    characters: [],
+    // characters: ['pecan', 'kael', 'serov'],
     objects: ['cristal-echo', 'serum-vital'],
   },
   {
@@ -63,7 +70,8 @@ export const events = [
     description:
       "Aria et Kael traversent la déchirure avec une mission précise : retrouver Serov dans son bastion caché, de l'autre côté du voile.",
     locations: ['la-faille'],
-    characters: ['aria', 'kael'],
+    characters: [],
+    //characters: ['pecan', 'kael'],
     objects: [],
   },
 ]

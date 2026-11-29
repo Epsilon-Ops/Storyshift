@@ -1,6 +1,9 @@
 import { STAT_DEFS } from '../data/stats.js'
 
-export const getStatDef = (key) => STAT_DEFS.find((s) => s.key === key)
+const DEFS = new Map(STAT_DEFS.map((s) => [s.key, s]))
+
+export const getStatDef = (key) => DEFS.get(key)
+export const hasStat = (key) => DEFS.has(key)
 
 // Catégorie d’une valeur brute pour une stat donnée.
 export function getStatCategory(key, value) {

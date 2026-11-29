@@ -1,0 +1,83 @@
+- id
+- firstName
+- lastName
+- alias
+- nicknames
+- titles
+- pronouns
+- nationality
+- origin
+
+- icon
+- image
+- bonusImages
+- avatar
+- banner
+- colors [x,y]
+- hairColor
+- eyeColor
+- skinColor
+- height
+- weight
+- bodyType
+
+- age
+- birthDate
+- deathDate
+- lifespan
+- species
+- subspecies
+- race
+- gender
+- sex
+- generation
+- maturity
+
+- tier
+- rank
+- category
+- type
+- subtype
+- class
+- role
+- faction
+- alignment
+- status
+
+- personality
+- traits
+- temperament
+- moral strengths
+- moral weaknesses
+- likes
+- loves
+- dislikes
+- hates
+- fears
+- motivations
+- goals
+- beliefs
+- habits
+- quirks
+
+- voice
+- theme
+- soundtrack
+- emblem
+- alternate_forms
+
+- description
+- biography
+- backstory
+- lore
+- occupation
+- residence
+- birthplace
+- education [list]
+- achievements
+- affiliations
+- family
+- friends
+- commodities
+- rivals
+- enemies
