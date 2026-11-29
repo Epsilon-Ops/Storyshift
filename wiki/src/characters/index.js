@@ -9,7 +9,7 @@
 //   stats    : valeurs brutes, clés de data/stats.js. Les clés absentes valent 0.
 //   personality : valeurs de 0 à 100 (pas de 5), clés de data/personality.js. Absentes = 50.
 //                 Commune à toutes les formes du personnage.
-//   combatTree : arbre de décisions de la forme de base (voir components/DecisionTree.jsx). Optionnel.
+//   combatTree : arbre de décisions de la Base Form (voir components/DecisionTree.jsx). Optionnel.
 //   forms    : OPTIONNEL. Transformations acquises par le personnage (voir ci-dessous).
 //   Champs détaillés (identité, apparence, psychologie, etc.) : voir fields.js. Tous optionnels.
 //
@@ -48,7 +48,7 @@ function normalizeStats(raw, owner) {
   return stats
 }
 
-// Complète une forme. Les champs absents valent null (la forme de base sert de repli pour l’affichage).
+// Complète une forme. Les champs absents valent null (la Base Form sert de repli pour l’affichage).
 function normalizeForm(raw, owner) {
   return {
     id: raw.id,

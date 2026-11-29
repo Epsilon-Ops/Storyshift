@@ -7,718 +7,687 @@ export const PERSONALITY_GROUPS = [
   { id: 'mind', label: 'Mind', description: 'How the character thinks, adapts, and maneuvers mentally.' },
   { id: 'personal', label: 'Personal', description: 'Internal drive, self-management, and personal temperament.' },
   { id: 'moral', label: 'Moral', description: 'Ethical values, principles, and treatment of others.' },
+  { id: 'behavior', label: 'Behavior', description: 'Actions, habits, conduct, and patterns of behavior.' },
 ]
 
 export const PERSONALITY_DEFS = [
-  // COMBAT
-  {
+  // COMBAT ----------------------------------------------
+  // ----------------------------------------------
+  { // Indecisiveness VS Obstinacy
+    key: 'determination',
+    label: 'Determination',
+    group: 'combat',
+    colors: ['#808080', '#FF0000'],
+    anchors: [
+      { at: 0, label: 'Complete Indecisiveness', desc: 'Almost incapable of making decisions independently. Constantly doubts personal judgment, avoids responsibility for choices, and may become paralyzed even by simple decisions.' },
+      { at: 15, label: 'Severe Hesitation', desc: 'Frequently changes their mind, struggles to commit to plans, and relies heavily on other people’s opinions. Fear of making the wrong choice often outweighs the desire to move forward.' },
+      { at: 25, label: 'Strong Indecisiveness', desc: 'Struggles to commit to important decisions. Frequently postpones choices, overthinks possible outcomes, and prefers to let circumstances decide on their behalf.' },
+      { at: 35, label: 'Noticeable Hesitation', desc: 'Can make decisions but frequently second-guesses them. May abandon promising opportunities because of uncertainty or fear of failure.' },
+      { at: 45, label: 'Mild Indecisiveness', desc: 'Usually capable of committing, but may hesitate when facing uncertainty, conflicting options, or potential consequences.' },
+      { at: 50, label: 'Moderate Determination', desc: 'Can make decisions and pursue goals while remaining flexible. Understands that some decisions require commitment and others require reconsideration.' },
+      { at: 65, label: 'Stable Determination', desc: 'Generally confident in personal decisions. Willingly overcomes obstacles, maintains motivation, and does not abandon goals simply because they become difficult.' },
+      { at: 75, label: 'Strong Determination', desc: 'Very persistent and disciplined. Takes commitments seriously, tolerates setbacks, and is willing to make sacrifices to achieve important objectives. May occasionally struggle to recognize when a different approach would be better.' },
+      { at: 82, label: 'Emerging Obstinacy', desc: 'Strongly attached to personal decisions. Reluctant to change direction, even when presented with reasonable alternatives. May interpret disagreement as a challenge to their judgment.' },
+      { at: 88, label: 'Pronounced Obstinacy', desc: 'Becomes increasingly resistant to criticism and outside influence. Continues pursuing objectives despite mounting difficulties, sometimes overlooking the costs of persistence. Can struggle to acknowledge mistakes and may prioritize proving a point over achieving the best outcome.' },
+      { at: 97, label: 'Extreme Obstinacy', desc: 'Personal convictions become exceptionally rigid. Almost impossible to persuade once a decision has been made. May disregard contradictory evidence, reject compromises, and continue pursuing unsuccessful objectives simply because abandoning them feels unacceptable. Being right becomes more important than finding the right solution.' },
+      { at: 105, label: 'Delusional Stubbornness', desc: 'Changing one\'s mind is practically unthinkable. Even overwhelming evidence is dismissed or rationalized. The individual may sacrifice relationships, opportunities, and personal well-being rather than acknowledge that a decision was wrong.' },
+      { at: 118, label: 'Fanatical Stubbornness', desc: 'A particular goal, belief, or decision becomes central to the individual\'s identity. Any opposition is perceived as something that must be defeated. Personal judgment becomes increasingly disconnected from external reality.' },
+      { at: 138, label: 'Absolute Stubbornness', desc: 'No meaningful capacity for compromise or reconsideration remains in the relevant area. The individual continues following their convictions regardless of consequences, even when doing so is clearly self-destructive.' },
+    ],
+  },
+  // COMBAT ----------------------------------------------
+  // ----------------------------------------------
+  { // Passivity VS Aggressiveness
     key: 'aggressiveness',
     label: 'Aggressiveness',
     group: 'combat',
-    colors: ['#7e87a8', '#ff5470'],
-    anchors: [
-      { at: 0, label: 'Pacifist', desc: 'Avoids conflict and always seeks a non-violent resolution.' },
-      { at: 25, label: 'Cautious', desc: 'Attacks only out of necessity, after carefully assessing the situation.' },
-      { at: 50, label: 'Balanced', desc: 'Strikes when necessary, but also knows when to retreat.' },
-      { at: 75, label: 'Combative', desc: 'Willingly engages in battle and seizes the initiative.' },
-      { at: 100, label: 'Belligerent', desc: 'Actively seeks confrontation and almost never backs down.' },
-    ],
+    colors: ['#20282c', '#460000'],
+    anchors : [
+      {}
+    ]
   },
-  {
+  { // Cowardice VS Recklessness
     key: 'bravery',
     label: 'Bravery',
     group: 'combat',
-    colors: ['#7e87a8', '#f5b942'],
-    anchors: [
-      { at: 0, label: 'Fearful', desc: 'Flees at the slightest sign of danger and freezes under pressure.' },
-      { at: 25, label: 'Prudent', desc: 'Confronts danger only after thoroughly weighing the odds.' },
-      { at: 50, label: 'Measured', desc: 'Faces genuine threats without being reckless.' },
-      { at: 75, label: 'Valiant', desc: 'Faces danger head-on to protect those close to them.' },
-      { at: 100, label: 'Reckless', desc: 'Disregards personal risk and frequently puts their life on the line.' },
-    ],
+    colors: ['#85845A', '#FF6D00'],
+    anchors : [
+      {}
+    ]
   },
-  {
-    key: 'discipline',
-    label: 'Discipline',
-    group: 'combat',
-    colors: ['#ff7a59', '#3b82f6'],
-    anchors: [
-      { at: 0, label: 'Erratic', desc: 'Loses composure easily and abandons plans at the first sign of chaos.' },
-      { at: 25, label: 'Unfocused', desc: 'Struggles to stick to a strategy when pressured or provoked.' },
-      { at: 50, label: 'Steady', desc: 'Follows orders and plans reliably under moderate stress.' },
-      { at: 75, label: 'Disciplined', desc: 'Maintains composure and follows a plan, even under pressure.' },
-      { at: 100, label: 'Regimented', desc: 'Executes tactics with machine-like precision regardless of chaos.' },
-    ],
-  },
-  {
-    key: 'resilience',
-    label: 'Resilience',
-    group: 'combat',
-    colors: ['#94a3b8', '#10b981'],
-    anchors: [
-      { at: 0, label: 'Fragile', desc: 'Breaks down quickly when faced with pain, loss, or adversity.' },
-      { at: 25, label: 'Vulnerable', desc: 'Struggles to recover from setbacks and becomes disheartened easily.' },
-      { at: 50, label: 'Enduring', desc: 'Withstands moderate hardship and bounces back given time.' },
-      { at: 75, label: 'Resilient', desc: 'Endures hardship, pain, and setbacks without easily giving up.' },
-      { at: 100, label: 'Unbreakable', desc: 'Refuses to yield no matter how severe the torment or defeat.' },
-    ],
-  },
-  {
-    key: 'instinct',
-    label: 'Instinct',
-    group: 'combat',
-    colors: ['#64748b', '#f97316'],
-    anchors: [
-      { at: 0, label: 'Overthinking', desc: 'Relies entirely on conscious analysis and hesitates in split-second moments.' },
-      { at: 25, label: 'Deliberate', desc: 'Prefers calculated responses over gut reactions.' },
-      { at: 50, label: 'Alert', desc: 'Balances conscious awareness with natural physical reflexes.' },
-      { at: 75, label: 'Instinctive', desc: 'Reacts naturally to immediate threats without relying on deliberate thought.' },
-      { at: 100, label: 'Primal', desc: 'Moves and fights on pure, instantaneous animalistic intuition.' },
-    ],
-  },
-  {
-    key: 'temerity',
-    label: 'Temerity',
-    group: 'combat',
-    colors: ['#60a5fa', '#ef4444'],
-    anchors: [
-      { at: 0, label: 'Timid', desc: 'Shrinks away from risk and avoids challenging anything threatening.' },
-      { at: 25, label: 'Hesitant', desc: 'Second-guesses bold moves and holds back when consequences are unclear.' },
-      { at: 50, label: 'Bold', desc: 'Willing to take calculated risks when the reward justifies it.' },
-      { at: 75, label: 'Audacious', desc: 'Eagerly challenges danger with little regard for potential fallout.' },
-      { at: 100, label: 'Foolhardy', desc: 'Rushes blindly into lethal peril without considering consequences.' },
-    ],
-  },
-  {
-    key: 'daringness',
-    label: 'Daringness',
-    group: 'combat',
-    colors: ['#7e87a8', '#eab308'],
-    anchors: [
-      { at: 0, label: 'Timorous', desc: 'Refuses to attempt anything uncertain, intimidating, or unconventional.' },
-      { at: 25, label: 'Cautious', desc: 'Sticks to proven, safe methods and avoids unfamiliar gambles.' },
-      { at: 50, label: 'Adventurous', desc: 'Open to trying unconventional tactics when standard ones fall short.' },
-      { at: 75, label: 'Daring', desc: 'Willingly attempts dangerous, unconventional, or intimidating actions despite uncertainty.' },
-      { at: 100, label: 'Fearless', desc: 'Embraces the impossible and stares down any unknown without hesitation.' },
-    ],
-  },
-  {
-    key: 'heroism',
-    label: 'Heroism',
-    group: 'combat',
-    colors: ['#6b7280', '#fbbf24'],
-    anchors: [
-      { at: 0, label: 'Self-serving', desc: 'Acts purely for personal gain and abandons others without hesitation.' },
-      { at: 25, label: 'Self-preserving', desc: 'Prioritizes personal safety above helping others or upholding ideals.' },
-      { at: 50, label: 'Principled', desc: 'Stands up for what is right when doing so is reasonable.' },
-      { at: 75, label: 'Heroic', desc: 'Willingly puts oneself at risk to protect others or stand up for a greater cause.' },
-      { at: 100, label: 'Self-sacrificing', desc: 'Gladly lays down their own life to save others or fulfill a noble duty.' },
-    ],
-  },
-  {
+  { // Weakness vs Fanaticism
     key: 'grit',
     label: 'Grit',
     group: 'combat',
-    colors: ['#9ca3af', '#dc2626'],
-    anchors: [
-      { at: 0, label: 'Faint-hearted', desc: 'Surrenders immediately when faced with exhaustion or prolonged struggle.' },
-      { at: 25, label: 'Easily discouraged', desc: 'Loses willpower quickly during drawn-out battles or hardships.' },
-      { at: 50, label: 'Steadfast', desc: 'Pushes through fatigue and adversity as long as hope remains.' },
-      { at: 75, label: 'Gritty', desc: 'Maintains determination and perseverance through prolonged hardship, adversity, and exhaustion.' },
-      { at: 100, label: 'Indomitable', desc: 'Keeps fighting through sheer willpower long after the body reaches its limit.' },
-    ],
+    colors: ['#B9AA96', '#6A0DAD'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Timidity vs Foolhardiness
+    key: 'valor',
+    label: 'Valor',
+    group: 'combat',
+    colors: ['#5C6B73', '#D90429'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Compliance vs Insubordination
+    key: 'defiance',
+    label: 'Defiance',
+    group: 'combat',
+    colors: ['#A9A9A9', '#8B0000'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Apathy vs Ruthlessness
+    key: 'competitiveness',
+    label: 'Competitiveness',
+    group: 'combat',
+    colors: ['#778899', '#E63946'],
+    anchors : [
+      {}
+    ]
   },
 
-  // SOCIAL
-  {
-    key: 'empathy',
-    label: 'Empathy',
-    group: 'social',
-    colors: ['#ff5470', '#3ddc97'],
-    anchors: [
-      { at: 0, label: 'Apathetic', desc: 'Feels almost nothing for others and ignores their suffering.' },
-      { at: 25, label: 'Distant', desc: 'Understands others’ emotions intellectually without truly caring.' },
-      { at: 50, label: 'Sensitive', desc: 'Notices when others are in distress and responds when prompted.' },
-      { at: 75, label: 'Empathetic', desc: 'Senses the emotions of others and adjusts their behavior accordingly.' },
-      { at: 100, label: 'Hyper-empathetic', desc: 'Absorbs the pain and emotions of others to an overwhelming degree.' },
-    ],
+  // BEHAVIOR ----------------------------------------------
+  // ----------------------------------------------
+  { // Indulgence VS Rigidity
+    key: 'discipline',
+    label: 'Discipline',
+    group: 'behavior',
+    colors: ['#CC5500', '#172A45'],
+    anchors : [
+      {}
+    ]
   },
-  {
-    key: 'charisma',
-    label: 'Charisma',
-    group: 'social',
-    colors: ['#64748b', '#ec4899'],
-    anchors: [
-      { at: 0, label: 'Repelling', desc: 'Struggles to connect with anyone and often alienates those around them.' },
-      { at: 25, label: 'Unremarkable', desc: 'Blends into the background and rarely sways others’ opinions.' },
-      { at: 50, label: 'Engaging', desc: 'Communicates clearly and holds attention in normal conversations.' },
-      { at: 75, label: 'Charismatic', desc: 'Influences others through personality, presence, and communication.' },
-      { at: 100, label: 'Magnetic', desc: 'Captivates crowds effortlessly and commands devotion with a single word.' },
-    ],
+  { // Succumbing VS Intransigence
+    key: 'perseverance',
+    label: 'Perseverance',
+    group: 'behavior',
+    colors: ['#B5A0C9', '#191970'],
+    anchors : [
+      {}
+    ]
   },
-  {
-    key: 'honesty',
-    label: 'Honesty',
-    group: 'social',
-    colors: ['#7c3aed', '#38bdf8'],
-    anchors: [
-      { at: 0, label: 'Deceitful', desc: 'Lies habitually even when there is nothing to gain from it.' },
-      { at: 25, label: 'Evasive', desc: 'Bends the truth and omits details whenever convenient.' },
-      { at: 50, label: 'Sincere', desc: 'Generally truthful, though willing to tell white lies to avoid harm.' },
-      { at: 75, label: 'Honest', desc: 'Values truthfulness and transparency, even when lying would be easier.' },
-      { at: 100, label: 'Incorruptibly truthful', desc: 'Incapable of falsehood, speaking the raw truth regardless of consequences.' },
-    ],
+  { // Doubt VS Impulsivity
+    key: 'instinct',
+    label: 'Instinct',
+    group: 'behavior',
+    colors: ['#82758F', '#FFC400'],
+    anchors : [
+      {}
+    ]
   },
-  {
+  { // Submissiveness vs Dominance
     key: 'assertiveness',
     label: 'Assertiveness',
-    group: 'social',
-    colors: ['#94a3b8', '#f97316'],
-    anchors: [
-      { at: 0, label: 'Submissive', desc: 'Yields to everyone else’s wishes and never voices personal needs.' },
-      { at: 25, label: 'Meek', desc: 'Avoids confrontation and hesitates to defend personal boundaries.' },
-      { at: 50, label: 'Direct', desc: 'States opinions clearly while respecting others’ perspectives.' },
-      { at: 75, label: 'Assertive', desc: 'Expresses opinions, establishes boundaries, and stands up for personal beliefs.' },
-      { at: 100, label: 'Domineering', desc: 'Forces their will and viewpoints onto every interaction without compromise.' },
-    ],
+    group: 'behavior',
+    colors: ['#F4C2D7', '#0000C0'],
+    anchors : [
+      {}
+    ]
   },
-  {
-    key: 'loyalty',
-    label: 'Loyalty',
-    group: 'social',
-    colors: ['#ef4444', '#3b82f6'],
-    anchors: [
-      { at: 0, label: 'Treacherous', desc: 'Betrays allies the moment a better opportunity presents itself.' },
-      { at: 25, label: 'Fickle', desc: 'Switches allegiances easily when things become difficult.' },
-      { at: 50, label: 'Reliable', desc: 'Stands by allies and commitments under normal circumstances.' },
-      { at: 75, label: 'Loyal', desc: 'Remains committed to people, groups, or ideals despite adversity.' },
-      { at: 100, label: 'Unwaveringly faithful', desc: 'Devoted unto death; would never betray their bonds under any torture.' },
-    ],
-  },
-  {
-    key: 'sociability',
-    label: 'Sociability',
-    group: 'social',
-    colors: ['#6366f1', '#facc15'],
-    anchors: [
-      { at: 0, label: 'Reclusive', desc: 'Avoids all human contact and thrives only in complete isolation.' },
-      { at: 25, label: 'Reserved', desc: 'Prefers solitude and keeps social interactions brief and selective.' },
-      { at: 50, label: 'Cordial', desc: 'Comfortable in company while still valuing personal space.' },
-      { at: 75, label: 'Sociable', desc: 'Enjoys interacting with others and actively seeks social connections.' },
-      { at: 100, label: 'Gregarious', desc: 'Feeds off constant company and effortlessly befriends everyone they meet.' },
-    ],
-  },
-  {
-    key: 'positivity',
-    label: 'Positivity',
-    group: 'social',
-    colors: ['#475569', '#fde047'],
-    anchors: [
-      { at: 0, label: 'Pessimistic', desc: 'Expects the worst possible outcome in every situation.' },
-      { at: 25, label: 'Cynical', desc: 'Doubts good intentions and focuses heavily on flaws and risks.' },
-      { at: 50, label: 'Realistic', desc: 'Sees situations objectively, weighing both risks and opportunities.' },
-      { at: 75, label: 'Optimistic', desc: 'Maintains an optimistic outlook and tends to focus on favorable possibilities rather than setbacks.' },
-      { at: 100, label: 'Unconditionally positive', desc: 'Radiates unshakeable cheer and sees a silver lining in any catastrophe.' },
-    ],
-  },
-  {
-    key: 'encouragement',
-    label: 'Encouragement',
-    group: 'social',
-    colors: ['#64748b', '#34d399'],
-    anchors: [
-      { at: 0, label: 'Discouraging', desc: 'Undermines others’ confidence and highlights every reason they will fail.' },
-      { at: 25, label: 'Unsupportive', desc: 'Offers little comfort or motivation when others struggle.' },
-      { at: 50, label: 'Reassuring', desc: 'Provides steady support and calm words when allies need them.' },
-      { at: 75, label: 'Encouraging', desc: 'Motivates and reassures others, helping them overcome doubts and pursue their goals.' },
-      { at: 100, label: 'Inspirational', desc: 'Ignites courage and purpose in everyone around them, turning despair into triumph.' },
-    ],
-  },
-  {
-    key: 'courtesy',
-    label: 'Courtesy',
-    group: 'social',
-    colors: ['#dc2626', '#60a5fa'],
-    anchors: [
-      { at: 0, label: 'Rude', desc: 'Disrespectful, abrasive, and openly dismissive of basic manners.' },
-      { at: 25, label: 'Blunt', desc: 'Speaks without tact or social pleasantries, often sounding harsh.' },
-      { at: 50, label: 'Civil', desc: 'Follows standard social etiquette and treats others politely.' },
-      { at: 75, label: 'Courteous', desc: 'Treats others with politeness, consideration, and respect, regardless of personal familiarity or social status.' },
-      { at: 100, label: 'Exemplary', desc: 'Embodies flawless grace, refinement, and chivalrous respect toward all.' },
-    ],
-  },
-  {
+  { // Negligence vs Overprotectiveness
     key: 'care',
     label: 'Care',
-    group: 'social',
-    colors: ['#71717a', '#f472b6'],
-    anchors: [
-      { at: 0, label: 'Neglectful', desc: 'Completely disregards the well-being and basic needs of others.' },
-      { at: 25, label: 'Indifferent', desc: 'Leaves others to fend for themselves unless directly obligated.' },
-      { at: 50, label: 'Attentive', desc: 'Checks in on close companions and lends a hand when needed.' },
-      { at: 75, label: 'Caring', desc: 'Pays attention to the needs, feelings, and well-being of others and actively seeks to ensure they are looked after.' },
-      { at: 100, label: 'Devoted', desc: 'Nurtures and tends to others tirelessly, putting their comfort above all else.' },
-    ],
+    group: 'behavior',
+    colors: ['#729b98', '#50dda7'],
+    anchors : [
+      {}
+    ]
   },
-  {
-    key: 'love',
-    label: 'Love',
-    group: 'social',
-    colors: ['#52525b', '#fb7185'],
-    anchors: [
-      { at: 0, label: 'Loveless', desc: 'Incapable of romantic or familial warmth, remaining emotionally cold.' },
-      { at: 25, label: 'Detached', desc: 'Keeps emotional distance and rarely forms deep personal attachments.' },
-      { at: 50, label: 'Affectionate', desc: 'Values close relationships and shows warmth to trusted companions.' },
-      { at: 75, label: 'Loving', desc: 'Forms deep emotional attachments and expresses genuine affection, tenderness, and devotion toward others.' },
-      { at: 100, label: 'Adoring', desc: 'Loves with boundless, all-consuming passion and tender devotion.' },
-    ],
-  },
-
-  // MIND
-  {
-    key: 'cunning',
-    label: 'Cunning',
-    group: 'mind',
-    colors: ['#7c5cff', '#f5b942'],
-    anchors: [
-      { at: 0, label: 'Naive', desc: 'Believes what they are told and is easily manipulated.' },
-      { at: 25, label: 'Candid', desc: 'Speaks their mind and rarely plays a double game.' },
-      { at: 50, label: 'Pragmatic', desc: 'Adapts strategy to the circumstances, without long-term calculation.' },
-      { at: 75, label: 'Cunning', desc: 'Anticipates others’ reactions and sets traps ahead of time.' },
-      { at: 100, label: 'Machiavellian', desc: 'Everything is calculated: manipulates, betrays, and sacrifices without hesitation.' },
-    ],
-  },
-  {
-    key: 'curiosity',
-    label: 'Curiosity',
-    group: 'mind',
-    colors: ['#64748b', '#06b6d4'],
-    anchors: [
-      { at: 0, label: 'Apathetic', desc: 'Shows zero interest in learning, exploring, or questioning the world.' },
-      { at: 25, label: 'Content', desc: 'Sticks to familiar routines and rarely investigates the unknown.' },
-      { at: 50, label: 'Inquisitive', desc: 'Asks questions and explores new topics when they spark interest.' },
-      { at: 75, label: 'Curious', desc: 'Seeks knowledge, explores unfamiliar subjects, and questions established ideas.' },
-      { at: 100, label: 'Insatiable', desc: 'Obsessively uncovers every secret and mystery regardless of the danger.' },
-    ],
-  },
-  {
-    key: 'patience',
-    label: 'Patience',
-    group: 'mind',
-    colors: ['#ef4444', '#14b8a6'],
-    anchors: [
-      { at: 0, label: 'Impulsive', desc: 'Snaps instantly at minor delays and demands immediate results.' },
-      { at: 25, label: 'Restless', desc: 'Grows frustrated quickly when forced to wait or endure uncertainty.' },
-      { at: 50, label: 'Measured', desc: 'Handles normal delays calmly without rushing into mistakes.' },
-      { at: 75, label: 'Patient', desc: 'Can tolerate delays, frustration, and uncertainty without losing composure.' },
-      { at: 100, label: 'Timeless', desc: 'Willing to wait years or centuries in complete serenity for the right moment.' },
-    ],
-  },
-  {
-    key: 'adaptability',
-    label: 'Adaptability',
-    group: 'mind',
-    colors: ['#6b7280', '#8b5cf6'],
-    anchors: [
-      { at: 0, label: 'Rigid', desc: 'Freezes or breaks down when plans fail or environments shift.' },
-      { at: 25, label: 'Slow to adjust', desc: 'Struggles to change habits when facing unfamiliar conditions.' },
-      { at: 50, label: 'Versatile', desc: 'Reorients effectively given a brief moment to assess changes.' },
-      { at: 75, label: 'Adaptable', desc: 'Adjusts thoughts and behavior when circumstances or expectations change.' },
-      { at: 100, label: 'Chameleonic', desc: 'Thrives instantaneously in any environment, rule set, or crisis.' },
-    ],
-  },
-  {
-    key: 'determination',
-    label: 'Determination',
-    group: 'mind',
-    colors: ['#94a3b8', '#e11d48'],
-    anchors: [
-      { at: 0, label: 'Aimless', desc: 'Lacks direction and abandons goals at the slightest inconvenience.' },
-      { at: 25, label: 'Hesitant', desc: 'Wavers easily when confronted with obstacles or criticism.' },
-      { at: 50, label: 'Resolute', desc: 'Commits to meaningful objectives and works steadily toward them.' },
-      { at: 75, label: 'Determined', desc: 'Pursues their goals despite obstacles, setbacks, and discouragement.' },
-      { at: 100, label: 'Obsessive', desc: 'Single-mindedly drives toward their objective, sacrificing everything else.' },
-    ],
-  },
-  {
-    key: 'spontaneity',
-    label: 'Spontaneity',
-    group: 'mind',
-    colors: ['#3b82f6', '#f59e0b'],
-    anchors: [
-      { at: 0, label: 'Calculating', desc: 'Never acts without exhaustive planning and contingency mapping.' },
-      { at: 25, label: 'Deliberate', desc: 'Thinks carefully before acting and prefers structured schedules.' },
-      { at: 50, label: 'Balanced', desc: 'Plans ahead when needed while welcoming occasional improvisation.' },
-      { at: 75, label: 'Spontaneous', desc: 'Acts on impulses and embraces opportunities without excessive planning.' },
-      { at: 100, label: 'Impulsive', desc: 'Lives entirely in the moment, acting on every sudden whim without forethought.' },
-    ],
-  },
-  {
-    key: 'flexibility',
-    label: 'Flexibility',
-    group: 'mind',
-    colors: ['#475569', '#2dd4bf'],
-    anchors: [
-      { at: 0, label: 'Intransigent', desc: 'Refuses to alter opinions or methods under any circumstances.' },
-      { at: 25, label: 'Stubborn', desc: 'Clings tightly to original plans even when evidence demands change.' },
-      { at: 50, label: 'Open-minded', desc: 'Willing to revise approaches when presented with good reasons.' },
-      { at: 75, label: 'Flexible', desc: 'Adjusts their opinions, plans, and behavior when circumstances change.' },
-      { at: 100, label: 'Uncompromisingly adaptable', desc: 'Fluidly reshapes every belief and strategy without attachment.' },
-    ],
-  },
-  {
-    key: 'initiative',
-    label: 'Initiative',
-    group: 'mind',
-    colors: ['#71717a', '#f97316'],
-    anchors: [
-      { at: 0, label: 'Passive', desc: 'Waits endlessly to be told what to do and rarely takes action alone.' },
-      { at: 25, label: 'Reactive', desc: 'Acts only in response to external pressure or direct commands.' },
-      { at: 50, label: 'Willing', desc: 'Steps up when an opportunity or responsibility clearly arises.' },
-      { at: 75, label: 'Proactive', desc: 'Takes action independently instead of waiting for instructions or circumstances to dictate their next move.' },
-      { at: 100, label: 'Self-Starting', desc: 'Constantly pioneers new paths, seizing control before others react.' },
-    ],
-  },
-  {
-    key: 'ambition',
-    label: 'Ambition',
-    group: 'mind',
-    colors: ['#9ca3af', '#a855f7'],
-    anchors: [
-      { at: 0, label: 'Lazy', desc: 'Avoids effort and has zero desire for achievement or advancement.' },
-      { at: 25, label: 'Content', desc: 'Satisfied with a simple, quiet life without seeking status or power.' },
-      { at: 50, label: 'Aspiring', desc: 'Strives to improve their standing and reach realistic milestones.' },
-      { at: 75, label: 'Ambitious', desc: 'Desires achievement, recognition, power, or personal advancement.' },
-      { at: 100, label: 'Power-Hungry', desc: 'Consumed by an insatiable drive for supremacy, conquest, and legacy.' },
-    ],
-  },
-  {
-    key: 'self_control',
-    label: 'Self-Control',
-    group: 'mind',
-    colors: ['#ef4444', '#0ea5e9'],
-    anchors: [
-      { at: 0, label: 'Unrestrained', desc: 'Slave to every impulse, craving, and emotional outburst.' },
-      { at: 25, label: 'Impulsive', desc: 'Frequently gives in to temptation or anger when provoked.' },
-      { at: 50, label: 'Temperate', desc: 'Keeps desires and emotions in check in everyday life.' },
-      { at: 75, label: 'Disciplined', desc: 'Regulates emotions, impulses, and desires rather than immediately giving in to them.' },
-      { at: 100, label: 'Ascetic', desc: 'Exercises absolute mastery over body and mind, immune to temptation.' },
-    ],
-  },
-  {
-    key: 'open_mindedness',
-    label: 'Open-Mindedness',
-    group: 'mind',
-    colors: ['#52525b', '#38bdf8'],
-    anchors: [
-      { at: 0, label: 'Dogmatic', desc: 'Rejects any viewpoint outside their rigid beliefs as heresy or nonsense.' },
-      { at: 25, label: 'Closed-Minded', desc: 'Skeptical and dismissive of unfamiliar ideas or perspectives.' },
-      { at: 50, label: 'Receptive', desc: 'Listens fairly to differing opinions before forming a judgment.' },
-      { at: 75, label: 'Open-Minded', desc: 'Willingness to consider unfamiliar ideas, perspectives, and possibilities.' },
-      { at: 100, label: 'Unconditional', desc: 'Welcomes every paradox, worldview, and possibility without prejudice.' },
-    ],
-  },
-  {
-    key: 'persistence',
-    label: 'Persistence',
-    group: 'mind',
-    colors: ['#94a3b8', '#f43f5e'],
-    anchors: [
-      { at: 0, label: 'Discouraged', desc: 'Gives up immediately after a single failure or lack of quick results.' },
-      { at: 25, label: 'Inconsistent', desc: 'Works in sporadic bursts but loses steam when progress slows.' },
-      { at: 50, label: 'Persistent', desc: 'Keeps trying through ordinary setbacks until a task is finished.' },
-      { at: 75, label: 'Tenacious', desc: 'Continues working toward an objective despite repeated failures or a lack of immediate progress.' },
-      { at: 100, label: 'Relentless', desc: 'Never stops, never rests, and wears down every obstacle over time.' },
-    ],
-  },
-  {
-    key: 'faith',
-    label: 'Faith',
-    group: 'mind',
-    colors: ['#6b7280', '#fde047'],
-    anchors: [
-      { at: 0, label: 'Faithless', desc: 'Places trust in nothing beyond cold, tangible proof and self-interest.' },
-      { at: 25, label: 'Doubtful', desc: 'Questions higher ideals, deities, or causes and struggles to believe.' },
-      { at: 50, label: 'Believing', desc: 'Holds sincere trust in guiding principles or a higher purpose.' },
-      { at: 75, label: 'Faithful', desc: 'Places trust in something greater than oneself, whether a deity, an ideology, a person, or an ideal.' },
-      { at: 100, label: 'Devout', desc: 'Lives and breathes absolute, unshakeable devotion to their higher truth.' },
-    ],
-  },
-  {
-    key: 'confidence',
-    label: 'Confidence',
-    group: 'mind',
-    colors: ['#7e87a8', '#f59e0b'],
-    anchors: [
-      { at: 0, label: 'Insecure', desc: 'Plagued by self-doubt and terrified of making the wrong decision.' },
-      { at: 25, label: 'Doubtful', desc: 'Second-guesses their abilities and seeks constant reassurance.' },
-      { at: 50, label: 'Self-assured', desc: 'Knows their strengths and weaknesses and acts with quiet poise.' },
-      { at: 75, label: 'Confident', desc: 'Trusts personal abilities, judgment, and decisions when facing challenges or uncertainty.' },
-      { at: 100, label: 'Overconfident', desc: 'Believes themselves infallible, often underestimating deadly threats.' },
-    ],
-  },
-  {
-    key: 'hope',
-    label: 'Hope',
-    group: 'mind',
-    colors: ['#334155', '#34d399'],
-    anchors: [
-      { at: 0, label: 'Hopeless', desc: 'Convinced that doom is inevitable and effort is completely futile.' },
-      { at: 25, label: 'Pessimistic', desc: 'Assumes things will worsen and struggles to envision recovery.' },
-      { at: 50, label: 'Hopeful', desc: 'Believes better days are possible if people work toward them.' },
-      { at: 75, label: 'Optimistic', desc: 'Maintains the belief that circumstances can improve and that positive outcomes remain possible despite adversity.' },
-      { at: 100, label: 'Idealistic', desc: 'Clings to radiant hope even in the darkest abyss, inspiring miracles.' },
-    ],
-  },
-
-  // PERSONAL
-  {
-    key: 'independence',
-    label: 'Independence',
-    group: 'personal',
-    colors: ['#60a5fa', '#8b5cf6'],
-    anchors: [
-      { at: 0, label: 'Dependent', desc: 'Relies entirely on others for direction, protection, and decisions.' },
-      { at: 25, label: 'Reliant', desc: 'Prefers guidance and leans heavily on allies in difficult moments.' },
-      { at: 50, label: 'Self-sufficient', desc: 'Handles personal affairs well while still accepting help when sensible.' },
-      { at: 75, label: 'Independent', desc: 'Prefers relying on their own judgment and abilities rather than depending on others.' },
-      { at: 100, label: 'Self-reliant to a fault', desc: 'Refuses all assistance even when doing so leads to ruin.' },
-    ],
-  },
-  {
-    key: 'composure',
-    label: 'Composure',
-    group: 'personal',
-    colors: ['#ef4444', '#38bdf8'],
-    anchors: [
-      { at: 0, label: 'Unhinged', desc: 'Explodes into panic, rage, or hysteria at the slightest provocation.' },
-      { at: 25, label: 'Volatile', desc: 'Visibly rattled under stress, with sudden mood and emotional swings.' },
-      { at: 50, label: 'Collected', desc: 'Keeps emotions under control during routine tense situations.' },
-      { at: 75, label: 'Composed', desc: 'Maintains emotional control and outward calm when confronted with stress, provocation, or unexpected situations.' },
-      { at: 100, label: 'Unflappable', desc: 'Remains serene as a still lake even amidst total catastrophe.' },
-    ],
-  },
-  {
-    key: 'devotion',
-    label: 'Devotion',
-    group: 'personal',
-    colors: ['#9ca3af', '#e11d48'],
-    anchors: [
-      { at: 0, label: 'Uncommitted', desc: 'Refuses to bind themselves to any person, duty, or cause.' },
-      { at: 25, label: 'Half-hearted', desc: 'Puts in minimal effort and walks away when commitment becomes costly.' },
-      { at: 50, label: 'Dedicated', desc: 'Honors responsibilities and stays loyal to chosen pursuits.' },
-      { at: 75, label: 'Devoted', desc: 'Demonstrates unwavering commitment and dedication toward a person, cause, belief, or responsibility.' },
-      { at: 100, label: 'Zealous', desc: 'Consumes their entire existence in fanatical service to their bond or cause.' },
-    ],
-  },
-  {
-    key: 'conscientiousness',
-    label: 'Conscientiousness',
-    group: 'personal',
-    colors: ['#f97316', '#3b82f6'],
-    anchors: [
-      { at: 0, label: 'Careless', desc: 'Disorganized, reckless with duties, and indifferent to mistakes.' },
-      { at: 25, label: 'Negligent', desc: 'Cuts corners frequently and overlooks important details.' },
-      { at: 50, label: 'Responsible', desc: 'Fulfills obligations reliably and keeps affairs in order.' },
-      { at: 75, label: 'Conscientious', desc: 'Approaches responsibilities with care, organization, reliability, and attention to detail.' },
-      { at: 100, label: 'Meticulous', desc: 'Obsesses over perfection, organizing and verifying every microscopic detail.' },
-    ],
-  },
-  {
-    key: 'motivation',
-    label: 'Motivation',
-    group: 'personal',
-    colors: ['#64748b', '#10b981'],
-    anchors: [
-      { at: 0, label: 'Unmotivated', desc: 'Lacks any inner spark and struggles to initiate even basic tasks.' },
-      { at: 25, label: 'Reluctant', desc: 'Needs heavy external pushing to pursue goals or overcome hurdles.' },
-      { at: 50, label: 'Driven', desc: 'Finds steady purpose in meaningful tasks and sees them through.' },
-      { at: 75, label: 'Motivated', desc: 'Possesses the inner drive to pursue objectives, overcome obstacles, and accomplish tasks.' },
-      { at: 100, label: 'Tireless', desc: 'Fueled by an inexhaustible internal engine that never slows down.' },
-    ],
-  },
-  {
-    key: 'passion',
-    label: 'Passion',
-    group: 'personal',
-    colors: ['#71717a', '#f43f5e'],
-    anchors: [
-      { at: 0, label: 'Indifferent', desc: 'Feels cold detachment toward all hobbies, ideals, and pursuits.' },
-      { at: 25, label: 'Unenthusiastic', desc: 'Engages in activities mechanically without genuine excitement.' },
-      { at: 50, label: 'Interested', desc: 'Enjoys favored pursuits and invests healthy energy into them.' },
-      { at: 75, label: 'Passionate', desc: 'Invests intense enthusiasm, interest, and emotional energy into personal pursuits and interests.' },
-      { at: 100, label: 'Zealous', desc: 'Burns with incandescent fervor, pouring their entire soul into their craft.' },
-    ],
-  },
-  {
+  { // Sloth vs Workaholism
     key: 'diligence',
     label: 'Diligence',
-    group: 'personal',
-    colors: ['#94a3b8', '#0ea5e9'],
-    anchors: [
-      { at: 0, label: 'Negligent', desc: 'Abandons duties and leaves work half-done without remorse.' },
-      { at: 25, label: 'Careless', desc: 'Works sloppily and frequently overlooks core responsibilities.' },
-      { at: 50, label: 'Industrious', desc: 'Works steadily and completes tasks with solid effort.' },
-      { at: 75, label: 'Diligent', desc: 'Approaches tasks with consistent effort, thoroughness, and attention, taking care not to neglect responsibilities.' },
-      { at: 100, label: 'Tireless', desc: 'Labors with unceasing thoroughness until every duty is flawlessly complete.' },
-    ],
+    group: 'behavior',
+    colors: ['#8D8741', '#2B2D42'],
+    anchors : [
+      {}
+    ]
   },
-  {
+  { // Carelessness vs Perfectionism
+    key: 'meticulousness',
+    label: 'Meticulousness',
+    group: 'behavior',
+    colors: ['#BC8F8F', '#003566'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Irresponsibility vs Obsessiveness
+    key: 'conscientiousness',
+    label: 'Conscientiousness',
+    group: 'behavior',
+    colors: ['#A39BA8', '#1D3557'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Fickleness vs Stubbornness
     key: 'steadfastness',
     label: 'Steadfastness',
-    group: 'personal',
-    colors: ['#a1a1aa', '#6366f1'],
-    anchors: [
-      { at: 0, label: 'Fickle', desc: 'Changes convictions and decisions constantly at the slightest pressure.' },
-      { at: 25, label: 'Unsteady', desc: 'Wavers in commitments when confronted with opposition or doubt.' },
-      { at: 50, label: 'Resolute', desc: 'Holds firm to important decisions under normal challenges.' },
-      { at: 75, label: 'Steadfast', desc: 'Remains firm in personal convictions, commitments, and decisions despite adversity or external pressure.' },
-      { at: 100, label: 'Unwavering', desc: 'Immovable as a mountain; nothing in the world can shake their resolve.' },
-    ],
+    group: 'behavior',
+    colors: ['#C9ADA7', '#22223B'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Excess vs Asceticism
+    key: 'temperance',
+    label: 'Temperance',
+    group: 'behavior',
+    colors: ['#9B2226', '#94D2BD'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Panic vs Emotional Numbness
+    key: 'composure',
+    label: 'Composure',
+    group: 'behavior',
+    colors: ['#E76F51', '#264653'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Lethargy vs Mania
+    key: 'enthusiasm',
+    label: 'Enthusiasm',
+    group: 'behavior',
+    colors: ['#6C757D', '#FFB703'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Gravity vs Frivolity
+    key: 'playfulness',
+    label: 'Playfulness',
+    group: 'behavior',
+    colors: ['#3D405B', '#F4A261'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Stagnation vs Rootlessness
+    key: 'wanderlust',
+    label: 'Wanderlust',
+    group: 'behavior',
+    colors: ['#582F0E', '#00B4D8'],
+    anchors : [
+      {}
+    ]
   },
 
-  // MORAL
-  {
+  // MORAL ----------------------------------------------
+  // ----------------------------------------------
+  { // Dastardliness VS Martyrdom 
+    key: 'heroism',
+    label: 'Heroism',
+    group: 'moral',
+    colors: ['#686B3C', '#D4AF37'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Deceitfulness vs Bluntness
+    key: 'honesty',
+    label: 'Honesty',
+    group: 'moral',
+    colors: ['#4B3048', '#F4C542'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Betrayal vs Overdevotion
+    key: 'loyalty',
+    label: 'Loyalty',
+    group: 'moral',
+    colors: ['#4B5320', '#C71585'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Tyranny vs Legalism
     key: 'justice',
     label: 'Justice',
     group: 'moral',
-    colors: ['#7f1d1d', '#3b82f6'],
-    anchors: [
-      { at: 0, label: 'Corrupt', desc: 'Abuses power and twists rules purely for selfish advantage.' },
-      { at: 25, label: 'Biased', desc: 'Favors allies and personal interests over fair judgment.' },
-      { at: 50, label: 'Fair-minded', desc: 'Strives to judge situations reasonably when not personally compromised.' },
-      { at: 75, label: 'Just', desc: 'Values fairness, equality, and the fair treatment of others, even when doing so comes at a personal cost.' },
-      { at: 100, label: 'Uncompromising', desc: 'Upholds absolute justice without exception, even if it destroys everything they love.' },
-    ],
+    colors: ['#370617', '#48CAE4'],
+    anchors : [
+      {}
+    ]
   },
-  {
+  { // Selfishness vs Self-Erasure
     key: 'selflessness',
     label: 'Selflessness',
     group: 'moral',
-    colors: ['#f59e0b', '#10b981'],
-    anchors: [
-      { at: 0, label: 'Self-serving', desc: 'Cares exclusively for personal comfort, gain, and survival.' },
-      { at: 25, label: 'Self-interested', desc: 'Helps others only when it aligns with personal convenience.' },
-      { at: 50, label: 'Considerate', desc: 'Balances personal needs with genuine concern for others.' },
-      { at: 75, label: 'Selfless', desc: 'Prioritizes the needs and well-being of others over personal comfort, interests, or recognition.' },
-      { at: 100, label: 'Self-sacrificing', desc: 'Gives away everything—health, happiness, and life—for the sake of others.' },
-    ],
+    colors: ['#540B0E', '#FFF3B0'],
+    anchors : [
+      {}
+    ]
   },
-  {
+  { // Cruelty vs Enabling
     key: 'kindness',
     label: 'Kindness',
     group: 'moral',
-    colors: ['#dc2626', '#f472b6'],
-    anchors: [
-      { at: 0, label: 'Cruel', desc: 'Delights in inflicting pain, humiliation, and misery on others.' },
-      { at: 25, label: 'Unkind', desc: 'Cold, harsh, and dismissive toward the feelings of others.' },
-      { at: 50, label: 'Decent', desc: 'Treats people politely and offers help when convenient.' },
-      { at: 75, label: 'Kind', desc: 'Shows genuine goodwill toward others through compassionate actions, consideration, and generosity.' },
-      { at: 100, label: 'Benevolent', desc: 'Radiates boundless compassion, comforting and uplifting every soul they meet.' },
-    ],
+    colors: ['#2B0902', '#FFCAD4'],
+    anchors : [
+      {}
+    ]
   },
-  {
+  { // Dishonor vs Pridefulness
     key: 'honor',
     label: 'Honor',
     group: 'moral',
-    colors: ['#52525b', '#eab308'],
-    anchors: [
-      { at: 0, label: 'Dishonorable', desc: 'Strikes from behind, breaks oaths, and respects no code of conduct.' },
-      { at: 25, label: 'Unprincipled', desc: 'Ignores rules and promises whenever breaking them brings an advantage.' },
-      { at: 50, label: 'Respectable', desc: 'Keeps their word and fights fairly under normal circumstances.' },
-      { at: 75, label: 'Honorable', desc: 'Adheres to a personal code of conduct, valuing dignity, fairness, and keeping one’s word.' },
-      { at: 100, label: 'Chivalrous', desc: 'Would rather die than break an oath or win through underhanded means.' },
-    ],
+    colors: ['#4A4E69', '#C9A227'],
+    anchors : [
+      {}
+    ]
   },
-  {
-    key: 'fairness',
-    label: 'Fairness',
-    group: 'moral',
-    colors: ['#991b1b', '#06b6d4'],
-    anchors: [
-      { at: 0, label: 'Prejudiced', desc: 'Judges and mistreats others based on bias, status, or origin.' },
-      { at: 25, label: 'Biased', desc: 'Tilts the scales toward favorites without regard for equal treatment.' },
-      { at: 50, label: 'Impartial', desc: 'Attempts to give everyone a fair hearing in everyday matters.' },
-      { at: 75, label: 'Fair-minded', desc: 'Treats people impartially and strives to ensure that everyone receives equal consideration and opportunities.' },
-      { at: 100, label: 'Equitable', desc: 'Ensures absolute impartiality and equal opportunity in every single decision.' },
-    ],
-  },
-  {
+  { // Corruption vs Sanctimony
     key: 'integrity',
     label: 'Integrity',
     group: 'moral',
-    colors: ['#6b7280', '#2563eb'],
-    anchors: [
-      { at: 0, label: 'Corrupt', desc: 'Readily sells out every belief and principle for money or power.' },
-      { at: 25, label: 'Unreliable', desc: 'Compromises moral standards easily when pressured or tempted.' },
-      { at: 50, label: 'Principled', desc: 'Stands by core values during ordinary moral tests.' },
-      { at: 75, label: 'Upright', desc: 'Remains faithful to personal principles and moral convictions, even when compromising them would be advantageous.' },
-      { at: 100, label: 'Incorruptible', desc: 'Completely immune to bribery, coercion, or moral compromise.' },
-    ],
+    colors: ['#3D348B', '#F7B801'],
+    anchors : [
+      {}
+    ]
   },
-  {
+  { // Bias vs Indecision
+    key: 'fairness',
+    label: 'Fairness',
+    group: 'moral',
+    colors: ['#6B2D5C', '#80ED99'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Depravity vs Prudishness
     key: 'decency',
     label: 'Decency',
     group: 'moral',
-    colors: ['#44403c', '#34d399'],
-    anchors: [
-      { at: 0, label: 'Depraved', desc: 'Utterly devoid of moral boundaries, engaging in vile and inhuman acts.' },
-      { at: 25, label: 'Indecorous', desc: 'Frequently crosses ethical and social lines with little shame.' },
-      { at: 50, label: 'Respectable', desc: 'Upholds standard societal morals and treats others appropriately.' },
-      { at: 75, label: 'Decent', desc: 'Maintains basic standards of morality, respect, and consideration in the treatment of others.' },
-      { at: 100, label: 'Exemplary', desc: 'Sets the highest moral standard of dignity, propriety, and respect.' },
-    ],
+    colors: ['#3C096C', '#E0AAFF'],
+    anchors : [
+      {}
+    ]
   },
-  {
+  { // Vengeance vs Impunity
     key: 'mercy',
     label: 'Mercy',
     group: 'moral',
-    colors: ['#991b1b', '#a7f3d0'],
-    anchors: [
-      { at: 0, label: 'Merciless', desc: 'Shows zero pity, executing or crushing defeated foes without hesitation.' },
-      { at: 25, label: 'Harsh', desc: 'Prefers strict punishment over forgiveness and rarely grants second chances.' },
-      { at: 50, label: 'Forgiving', desc: 'Willing to spare or forgive wrongdoers who show genuine remorse.' },
-      { at: 75, label: 'Merciful', desc: 'Shows compassion toward those who have done wrong, choosing forgiveness or leniency over punishment.' },
-      { at: 100, label: 'Indulgent', desc: 'Forgives even the gravest atrocities unconditionally, refusing to punish.' },
-    ],
+    colors: ['#6A040F', '#ADE8F4'],
+    anchors : [
+      {}
+    ]
   },
-  {
+  { // Arrogance vs Self-Deprecation
     key: 'humility',
     label: 'Humility',
     group: 'moral',
-    colors: ['#d97706', '#94a3b8'],
-    anchors: [
-      { at: 0, label: 'Arrogant', desc: 'Views themselves as superior to all others and looks down on everyone.' },
-      { at: 25, label: 'Conceited', desc: 'Boasts frequently and exaggerates their own importance and achievements.' },
-      { at: 50, label: 'Modest', desc: 'Accepts praise gracefully without bragging or belittling others.' },
-      { at: 75, label: 'Humble', desc: 'Recognizes personal limitations and achievements without considering oneself inherently superior to others.' },
-      { at: 100, label: 'Self-effacing', desc: 'Downplays every achievement and puts everyone else’s worth above their own.' },
-    ],
+    colors: ['#7209B7', '#B8C0FF'],
+    anchors : [
+      {}
+    ]
   },
-  {
+  { // Bigotry vs Permissiveness
     key: 'tolerance',
     label: 'Tolerance',
     group: 'moral',
-    colors: ['#b91c1c', '#38bdf8'],
-    anchors: [
-      { at: 0, label: 'Intolerant', desc: 'Hates and persecutes anyone whose beliefs, lifestyle, or origin differ.' },
-      { at: 25, label: 'Judgmental', desc: 'Quick to criticize and look down upon unfamiliar ways of life.' },
-      { at: 50, label: 'Accepting', desc: 'Respects others’ right to live and think differently in peace.' },
-      { at: 75, label: 'Tolerant', desc: 'Accepts differences in beliefs, opinions, lifestyles, and behaviors without unnecessary hostility or judgment.' },
-      { at: 100, label: 'Unconditionally accepting', desc: 'Embraces all beings and perspectives with complete harmony and zero judgment.' },
-    ],
+    colors: ['#4F000B', '#CE4257'],
+    anchors : [
+      {}
+    ]
   },
-  {
-    key: 'hate',
-    label: 'Hate',
+  { // Resentment vs Gullibility
+    key: 'forgiveness',
+    label: 'Forgiveness',
     group: 'moral',
-    colors: ['#f472b6', '#000000'],
-    anchors: [
-      { at: 0, label: 'Affectionate', desc: 'Harbors warmth and goodwill, devoid of lingering malice or grudge.' },
-      { at: 25, label: 'Resentful', desc: 'Holds onto bitterness and quiet grievances over past slights.' },
-      { at: 50, label: 'Antagonistic', desc: 'Openly hostile toward rivals and quick to nurse animosity.' },
-      { at: 75, label: 'Hateful', desc: 'Experiences intense hostility, resentment, or aversion toward particular people, groups, ideas, or circumstances.' },
-      { at: 100, label: 'Vindictive', desc: 'Consumed by pure, all-encompassing hatred and an obsessive thirst for vengeance.' },
-    ],
+    colors: ['#2D3142', '#EF8354'],
+    anchors : [
+      {}
+    ]
   },
+
+  // SOCIAL ----------------------------------------------
+  // ----------------------------------------------
+  { // Indifference vs Hyperempathy
+    key: 'empathy',
+    label: 'Empathy',
+    group: 'social',
+    colors: ['#607D8B', '#FF6F61'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Unappealingness vs Manipulativeness
+    key: 'charisma',
+    label: 'Charisma',
+    group: 'social',
+    colors: ['#8B7765', '#4f7212'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Reclusiveness vs. Intrusiveness
+    key: 'sociability',
+    label: 'Sociability',
+    group: 'social',
+    colors: ['#708090', '#FF4500'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Discouragement vs Overpraising
+    key: 'encouragment',
+    label: 'Encouragment',
+    group: 'social',
+    colors: ['#395a8b', '#FFB07C'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Rudeness vs Overformality
+    key: 'courtesy',
+    label: 'Courtesy',
+    group: 'social',
+    colors: ['#4e261f', '#6edb25'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Tactlessness vs Appeasement
+    key: 'diplomacy',
+    label: 'Diplomacy',
+    group: 'social',
+    colors: ['#5F0F40', '#0F4C5C'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Inarticulateness vs Coercion
+    key: 'persuasiveness',
+    label: 'Persuasiveness',
+    group: 'social',
+    colors: ['#6D6875', '#B5838D'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Intimidation vs Overfamiliarity
+    key: 'approachability',
+    label: 'Approachability',
+    group: 'social',
+    colors: ['#2B2D42', '#FFD166'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Obstruction vs Codependency
+    key: 'cooperation',
+    label: 'Cooperation',
+    group: 'social',
+    colors: ['#5C4D7D', '#52B788'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Coldness vs Temptation
+    key: 'seductiveness',
+    label: 'Seductiveness',
+    group: 'social',
+    colors: ['#4A5759', '#9E0059'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Humorlessness vs Buffoonery
+    key: 'humor',
+    label: 'Humor',
+    group: 'social',
+    colors: ['#353535', '#F77F00'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Callousness vs Fragility
+    key: 'tenderness',
+    label: 'Tenderness',
+    group: 'social',
+    colors: ['#495057', '#FFAFCC'],
+    anchors : [
+      {}
+    ]
+  },
+
+  // PERSONAL ----------------------------------------------
+  // ----------------------------------------------
+  { // Hate vs Obssession
+    key: 'love',
+    label: 'Love',
+    group: 'personal',
+    colors: ['#000000', '#da005b'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Laziness vs Hunger
+    key: 'ambition',
+    label: 'Ambition',
+    group: 'personal',
+    colors: ['#291755', '#580e48'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Aimlessness vs Fixation
+    key: 'determination',
+    label: 'Determination',
+    group: 'personal',
+    colors: ['#6B705C', '#9B2226'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Cynicism vs Blindness
+    key: 'faith',
+    label: 'Faith',
+    group: 'personal',
+    colors: ['#343A40', '#F8F9FA'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Insecurity vs Hubris
+    key: 'confidence',
+    label: 'Confidence',
+    group: 'personal',
+    colors: ['#7F5539', '#E09F3E'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Despair vs Delusion
+    key: 'hope',
+    label: 'Hope',
+    group: 'personal',
+    colors: ['#1B263B', '#90E0EF'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Dependence vs Isolation
+    key: 'independence',
+    label: 'Independence',
+    group: 'personal',
+    colors: ['#9C6644', '#2EC4B6'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Neglect vs Idolatry
+    key: 'devotion',
+    label: 'Devotion',
+    group: 'personal',
+    colors: ['#463F3A', '#D00000'],
+    anchors : [
+      {}
+    ]
+  },
+  { // Listlessness vs Compulsion
+    key: 'motivation',
+    label: 'Motivation',
+group: 'personal',
+colors: ['#5E6472', '#FF9F1C'],
+anchors : [
+{}
+]
+},
+{ // Coldness vs Consumption
+key: 'passion',
+label: 'Passion',
+group: 'personal',
+colors: ['#274C77', '#DC2F02'],
+anchors : [
+{}
+]
+},
+{ // Self-Doubt vs Megalomania
+key: 'self_belief',
+label: 'Self-Belief',
+group: 'personal',
+colors: ['#52796F', '#FFBA08'],
+anchors : [
+{}
+]
+},
+{ // Vulnerability vs Repression
+key: 'stoicism',
+label: 'Stoicism',
+group: 'personal',
+colors: ['#A4AC86', '#333D29'],
+anchors : [
+{}
+]
+},
+// MIND ----------------------------------------------
+// ----------------------------------------------
+{ // Naivety vs Deviousness
+key: 'cunning',
+label: 'Cunning',
+group: 'mind',
+colors: ['#A8D8B9', '#142cb3'],
+anchors : [
+{}
+]
+},
+{ // Ignorance vs Voyeurism
+key: 'curiosity',
+label: 'Curiosity',
+group: 'mind',
+colors: ['#9e8b56', '#300066'],
+anchors : [
+{}
+]
+},
+{ // Haste vs Doormatism
+key: 'patience',
+label: 'Patience',
+group: 'mind',
+colors: ['#F2E30D', '#d1ffff'],
+anchors : [
+{}
+]
+},
+{ // Inflexibility vs Conformism
+key: 'adaptability',
+label: 'Adaptability',
+group: 'mind',
+colors: ['#7C80DE', '#BB1629'],
+anchors : [
+{}
+]
+},
+{ // Dogmatism vs Gullibility
+key: 'openness',
+label: 'Openness',
+group: 'mind',
+colors: ['#3D5A80', '#98C1D9'],
+anchors : [
+{}
+]
+},
+{ // Folly vs Detachment
+key: 'wisdom',
+label: 'Wisdom',
+group: 'mind',
+colors: ['#774936', '#5E548E'],
+anchors : [
+{}
+]
+},
+{ // Helplessness vs Expediency
+key: 'resourcefulness',
+label: 'Resourcefulness',
+group: 'mind',
+colors: ['#8A817C', '#386641'],
+anchors : [
+{}
+]
+},
+{ // Rashness vs Paralysis
+key: 'prudence',
+label: 'Prudence',
+group: 'mind',
+colors: ['#BC4749', '#6A994E'],
+anchors : [
+{}
+]
+},
+{ // Derivativeness vs Impracticality
+key: 'creativity',
+label: 'Creativity',
+group: 'mind',
+colors: ['#6C757D', '#FF006E'],
+anchors : [
+{}
+]
+},
+{ // Mundanity vs Alienation
+key: 'eccentricity',
+label: 'Eccentricity',
+group: 'mind',
+colors: ['#ADB5BD', '#7209B7'],
+anchors : [
+{}
+]
+},
+{ // Humorlessness vs Malice
+key: 'mischievousness',
+label: 'Mischievousness',
+group: 'mind',
+colors: ['#495057', '#9D4EDD'],
+anchors : [
+{}
+]
+},
+{ // Materialism vs Superstition
+key: 'mysticism',
+label: 'Mysticism',
+group: 'mind',
+colors: ['#588157', '#3A0CA3'],
+anchors : [
+{}
+]
+},
+{ // Rigidity vs Unscrupulousness
+key: 'opportunism',
+label: 'Opportunism',
+group: 'mind',
+colors: ['#415A77', '#E36414'],
+anchors : [
+{}
+]
+},
 ]

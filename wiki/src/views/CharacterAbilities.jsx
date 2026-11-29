@@ -13,7 +13,7 @@ export default function CharacterAbilities({ character: c, form, route, go }) {
 
   return (
     <div className="stack">
-      <Panel title="Capacités" meta={form.isBase ? 'Forme de base' : form.name}>
+      <Panel title="Capacités" meta={form.isBase ? 'Base Form' : form.name}>
         {abilities.length === 0 ? (
           <p className="empty">Aucune capacité définie pour cette forme.</p>
         ) : (
@@ -27,7 +27,7 @@ export default function CharacterAbilities({ character: c, form, route, go }) {
       </Panel>
 
       {form.combatTree && (
-        <Panel title="Arbre de décision en combat" meta={form.isBase ? 'Forme de base' : form.name}>
+        <Panel title="Arbre de décision en combat" meta={form.isBase ? 'Base Form' : form.name}>
           <DecisionTree
             key={form.id}
             tree={form.combatTree}

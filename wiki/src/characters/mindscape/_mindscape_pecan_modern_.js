@@ -52,7 +52,7 @@ export default {
     general_intelligence: 48000
   },
   personality: {
-    aggressiveness: 21,
+    aggressiveness: 13,
     bravery: 61,
     discipline: 62,
     resilience: 54,
@@ -165,7 +165,7 @@ export default {
   forms: [
     {
       id: 'chaos',
-      name: 'Forme Chaos',
+      name: 'Chaos Form',
       subtitle: 'Surcharge d’énergie primordiale',
       unlock: 'Obtenue en absorbant l’Émeraude Noire pendant la défense de Néo-Kyrin.',
       acquiredLabel: 'An 6',
@@ -215,10 +215,19 @@ export default {
             { if: 'Si ses réserves sont faibles', next: 'retour' },
           ] },
           { id: 'warp', text: 'Les réserves permettent une déchirure.', abilities: ['chaos_warp'], outcome: 'Se téléporter derrière la cible et frapper avant qu’elle ne réagisse.' },
-          { id: 'retour', text: 'Les réserves baissent. Pecan doit quitter la forme.', outcome: 'Revenir à la forme de base pour récupérer.' },
+          { id: 'retour', text: 'Les réserves baissent. Pecan doit quitter la forme.', outcome: 'Revenir à la Base Form pour récupérer.' },
         ],
       },
     },
+    {
+      id: 'super',
+      name: 'Super Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ffaa00', '#5d00ff'],
+    }
   ],
   combatTree: {
     start: 'debut',

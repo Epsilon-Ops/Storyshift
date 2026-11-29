@@ -60,7 +60,7 @@ export default function CharacterPage({ character: c, route, go }) {
         </Gem>
 
         <div className="char-hero__text">
-          <span className="eyebrow">{form.isBase ? 'Forme de base' : form.subtitle ?? 'Transformation'}</span>
+          <span className="eyebrow">{form.isBase ? 'Base Form' : form.subtitle ?? 'Transformation'}</span>
           <h1 className="hero__title">{name}</h1>
           <p className="hero__subtitle">« {c.alias} »</p>
           <div className="char-hero__meta">
@@ -90,13 +90,13 @@ export default function CharacterPage({ character: c, route, go }) {
   )
 }
 
-// Sélecteur de forme : la forme de base puis chaque transformation acquise.
+// Sélecteur de forme : la Base Form puis chaque transformation acquise.
 function FormSwitch({ base, forms, activeId, onSelect }) {
   return (
     <div className="form-switch" role="group" aria-label="Forme">
       <button className={activeId === 'base' ? 'is-on' : ''} aria-pressed={activeId === 'base'} onClick={() => onSelect('base')}>
         <Icon name={base.icon} size={18} />
-        <span>Forme de base</span>
+        <span>Base Form</span>
       </button>
       {forms.map((f) => (
         <button

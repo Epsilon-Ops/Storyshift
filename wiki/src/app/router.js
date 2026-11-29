@@ -1,6 +1,6 @@
 // Routage par hash, partageable et compatible avec le bouton retour du navigateur.
 //   #/personnages                              galerie
-//   #/personnages/<id>                         fiche, forme de base
+//   #/personnages/<id>                         fiche, Base Form
 //   #/personnages/<id>/<forme>                 fiche d’une forme
 //   #/personnages/<id>/<forme>?onglet=capacites&capacite=<capacité>
 //   #/lieux, #/evenements, #/objets, #/matchups

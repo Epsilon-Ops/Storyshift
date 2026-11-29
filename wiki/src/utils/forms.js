@@ -10,7 +10,7 @@ export function resolveForm(character, formId = BASE_FORM) {
     return {
       id: BASE_FORM,
       isBase: true,
-      name: 'Forme de base',
+      name: 'Base Form',
       subtitle: null,
       unlock: null,
       acquiredLabel: null,

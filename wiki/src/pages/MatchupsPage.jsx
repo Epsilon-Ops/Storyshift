@@ -8,7 +8,7 @@ import Panel from '../layout/Panel.jsx'
 import Gem from '../layout/Gem.jsx'
 import Icon from '../components/Icon.jsx'
 
-// Simulation de combat. Chaque combattant peut être pris dans sa forme de base ou dans une transformation.
+// Simulation de combat. Chaque combattant peut être pris dans sa Base Form ou dans une transformation.
 export default function MatchupsPage() {
   const [sideA, setSideA] = useState(() => characters.slice(0, 1).map((c) => c.id))
   const [sideB, setSideB] = useState(() => characters.slice(2, 3).map((c) => c.id))
@@ -106,7 +106,7 @@ function Side({ title, tone, selected, other, forms, onPick, onForm }) {
           <label key={id} className="form-pick">
             <span>{c.firstName}</span>
             <select value={forms[id] ?? 'base'} onChange={(e) => onForm(id, e.target.value)}>
-              <option value="base">Forme de base</option>
+              <option value="base">Base Form</option>
               {c.forms.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
             </select>
           </label>

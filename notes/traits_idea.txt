@@ -1,0 +1,106 @@
+
+Trait : Determination
+Extremes : (0%) Indecision vs Obstinacy (100%)
+    [Indecisiveness (0%)]
+        >> [0-10%] - Complete Indecisiveness : Almost incapable of making decisions independently. Constantly doubts personal judgment, avoids responsibility for choices, and may become paralyzed even when facing relatively simple decisions.
+        >> [11-20%] - Severe Hesitation : Frequently changes their mind, struggles to commit to plans, and relies heavily on other people's opinions. The fear of making the wrong choice often outweighs the desire to move forward.
+        >> [21-30%] - Strong Indecisiveness : Has difficulty committing to important decisions. Tends to postpone choices, overthink possible outcomes, and wait for circumstances to decide on their behalf.
+        >> [31-40%] - Noticeable Hesitation : Can make decisions but frequently second-guesses them. May abandon promising opportunities because of uncertainty or fear of failure.
+        >> [41-49%] - Mild Indecisiveness : Usually capable of committing, but may hesitate when facing uncertainty, conflicting options, or potential consequences.
+        >> [50-60%] - Moderate Determination : Can make decisions and pursue goals while remaining flexible. Understands that some decisions require commitment and others require reconsideration.
+        >> [61-70%] - Stable Determination : Generally confident in personal decisions. Willingly overcomes obstacles, maintains motivation, and does not abandon goals simply because they become difficult.
+        >> [71-80%] - Strong Determination : Very persistent and disciplined. Takes commitments seriously, tolerates setbacks, and is willing to make sacrifices to achieve important objectives. May occasionally struggle to recognize when a different approach would be better.
+        >> [81-84%] - Emerging Obstinacy : Strongly attached to personal decisions. Reluctant to change direction, even when presented with reasonable alternatives. May interpret disagreement as a challenge to their judgment.
+        >> [85-92%] - Pronounced Obstinacy : Becomes increasingly resistant to criticism and outside influence. Continues pursuing objectives despite mounting difficulties, sometimes overlooking the costs of persistence. Can struggle to acknowledge mistakes and may prioritize proving a point over achieving the best outcome.
+        >> [93-100%] - Extreme Obstinacy : Personal convictions become exceptionally rigid. Almost impossible to persuade once a decision has been made. May disregard contradictory evidence, reject compromises, and continue pursuing unsuccessful objectives simply because abandoning them feels unacceptable. Being right becomes more important than finding the right solution.
+        >> [101-110%] - Delusional Stubbornness : Changing one's mind is practically unthinkable. Even overwhelming evidence is dismissed or rationalized. The individual may sacrifice relationships, opportunities, and personal well-being rather than acknowledge that a decision was wrong.
+        >> [111-125%] - Fanatical Stubbornness : A particular goal, belief, or decision becomes central to the individual's identity. Any opposition is perceived as something that must be defeated. Personal judgment becomes increasingly disconnected from external reality.
+        >> [126-150%+] - Absolute Stubbornness : No meaningful capacity for compromise or reconsideration remains in the relevant area. The individual continues following their convictions regardless of consequences, even when doing so is clearly self-destructive.
+    [Obstinacy (100%)]
+
+- () ... vs Determination ()
+
+=========
+
+Traits :
+    - [+] Determination
+    - x Aggressiveness
+    - x Bravery
+    - x Discipline
+    - x Perseverance
+    - x Instinct
+    - x Heroism
+    - x Grit
+    - x Empathy
+    - x Charisma
+    - x Honesty
+    - x Assertiveness
+    - x Loyalty
+    - x Sociability
+    - x Encouragement
+    - x Courtesy
+    - x Care
+    - x Love
+    - x Cunning
+    - x Curiosity
+    - x Patience
+    - x Adaptability
+    - x Ambition
+    - Temperance
+    - Openness
+    - Faith
+    - Confidence
+    - Hope
+    - Independence
+    - Composure
+    - Devotion
+    - Conscientiousness
+    - Motivation
+    - Passion
+    - Diligence
+    - Steadfastness
+    - Justice
+    - Selflessness
+    - Kindness
+    - Honor
+    - Integrity
+    - Fairness
+    - Decency
+    - Mercy
+    - Humility
+    - Tolerance
+    - Forgiveness
+    - Wisdom
+    - Resourcefulness
+    - Prudence
+    - Creativity
+    - Stoicism
+    - Enthusiam
+    - Playfulness
+    - Humor
+    - Defiance
+    - Eccentricity
+    - Mischievousness
+    - Wanderlust
+    - Diplomacy
+    - Persuasiveness
+    - Competitiveness
+    - Meticulousness
+    - Mysticism
+    - Opportunism
+    - Tenderness
+    - Valor
+    - Approachability
+    - Cooperation
+    - Seductiveness
+    - Self-Belief
+
+Categories :
+    - Combat (Traits related to fighting spirit, confrontation, courage, aggression, and survival.)
+    - Social (Traits related to relationships, communication, charisma, influence, and social interaction.)
+    - Intellectual (Traits related to intelligence, reasoning, creativity, knowledge, and perception.)
+    - Personal (Traits related to temperament, emotional stability, self-image, and individual behavior.)
+    - Moral (Traits related to ethics, principles, virtues, and one's sense of right and wrong.)
+    - Emotional (Traits related to feelings, emotional expression, sensitivity, and emotional regulation.)
+    - Spiritual (Traits related to faith, beliefs, purpose, conviction, and inner fulfillment.)
+    - Behavioral (Traits related to habits, manners, discipline, conduct, and everyday actions.)
