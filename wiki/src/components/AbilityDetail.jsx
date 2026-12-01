@@ -1,9 +1,10 @@
 import { getAbility } from '../data/abilities.js'
 import { characters } from '../characters/index.js'
 import Icon from './Icon.jsx'
+import { MasteryPips } from './Mastery.jsx'
+import { RefList } from './RefLink.jsx'
 
-// Détail d’une capacité pour un personnage ou une forme donnée. Les informations (portée,
-// défauts, combos...) appartiennent à la forme : une même capacité peut varier d’une forme à l’autre.
+// Détail d’une capacité pour un personnage ou une forme donné : maîtrise, mécanique, combos, liens.
 export default function AbilityDetail({ ability: a, character: c, onClose }) {
   const info = getAbility(a.id)
 
@@ -17,6 +18,8 @@ export default function AbilityDetail({ ability: a, character: c, onClose }) {
         </div>
         <button className="back" onClick={onClose}>Fermer ✕</button>
       </header>
+
+      <MasteryPips value={a.mastery ?? 0} />
 
       <div className="grid-2">
         <div>
@@ -51,6 +54,13 @@ export default function AbilityDetail({ ability: a, character: c, onClose }) {
             return <li key={i}><strong>{who} :</strong> {cb.text}</li>
           })}
         </ul>
+      )}
+
+      {a.links?.length > 0 && (
+        <>
+          <span className="eyebrow">Voir aussi</span>
+          <RefList refs={a.links} />
+        </>
       )}
       <p className="muted small">Informations propres à {c.firstName} {c.lastName}.</p>
     </div>

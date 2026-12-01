@@ -1,0 +1,55 @@
+- [#] Pecan Lündstrøm - Squirrel speedster, prince of a forgotten botanical kingdom, wielding chaotic star energy and sculpting constellations simply because he loves stars
+    >> Base Form (Natural State)
+    ['#f5b942', '#ff7a2d'],
+    >> Chaos Form (Chaos Overload)
+    ['#7b2cff', '#f5b942'],
+    >> Super Form (7 Chaos Emeralds)
+    ['#42d1f5', '#2d65ff'],
+    >> Superstar Form (Superstar Transformation)
+    ['#fd5d00', '#5d00ff'],
+    >> Hyperstar Form (Deep Emotions + Superstar Form + Harbringer's Mark)
+    ['#fffefd', '#00ffff', '#e17eff'],
+    >> Supraluminal Form (Limits of Superstar Form pushed to the edge)
+    ['#a6ff01', '#f5b942', '#ffffff'],
+    >> Moonscorching (A scorched, oppressive state associated with unnatural lunar-like corruption.)
+    ['#8a5e06', '#994a1d'],
+    >> Shady Form (Hate filled to the point of recovering his body in pure black and red eyes, only seeks to kill)
+    ['#000000', '#ff0000'],
+    >> Mangledstar Form (Mangling magic as a witch'n broom speedster)
+    ['#b100dd', '#f371ff'],
+    >> Heartboom Form (One complete year incubating in love energy + Heart Stone)
+    ['#ff61f7', '#ffffff', '#ff0077'],
+    >> Bloodwraith (Death but unwilling to rest)
+    ['#ff0000', '#ffffff'],
+    >> Botaniacorn Royal Armor (Royal armor of his heritage filled with hope and magic for generations, most precious family treasure)
+    ['#ffaa00', '#ffe600'],
+    >> Eclipse Form (Deep confusion, fear and frustration from negative emotions)
+    ['#17102e', '#ff4b37', '#ffd166']
+    >> Thundernut Form (...)
+    ['#242b75', '#00d9ff', '#e9faff']
+    >> Hellstar Form (From Hell)
+    ['#8f0000', '#ff3b00', '#ffcf33']
+    >> Prismatic Form (A multicolored energy state with highly versatile abilities.)
+    ['#ff4dca', '#42e8ff', '#baff45']
+    >> Blackstar Form (Deep anger expressed as dark chaos energy)
+    ['#050505', '#4b006e', '#fd5d00']
+    >> Finalstar Form (Limits of Hyperstar Form pushed to the edge)
+    ['#fffefd', '#000000'],
+    >> Glitchstar Form (High connection & absorption of robo-electrical source)
+    ['#ff00c8', '#00ffff', '#160020']
+    >> Plushie Form (First deceptive and manipulative because of a black smoke spell, but now only triggered if very very peaceful)
+    ['#ffb5d8', '#b8a0ff', '#fff4df']
+    >> Gardenstar Form (Botania's Call of Distress)
+    ['#244500', '#a6ff01', '#ffea00']
+    >> Nightmare Form (A distorted reflection of his natural self, connected to fears or psychological instability.)
+    ['#f5b942', '#ffffff']
+
+- [#] Dizzi Flutterbloon - Seabubble bat excited about traveling across the world, manipulates bubbles and super stealthy
+    >> Base Form (Natural State)
+    ['#42d1f5', '#2d65ff'],
+    >> Pearlskin Form (...)
+    ['#ffffff', '#d4f6ff'],
+    >> Flowerstand (...)
+    ['#ff0077', '#ca0033'],
+    >> Heartboom Form (One complete year incubating in love energy + Heart Stone)
+    ['#ff61f7', '#ffffff', '#ff0077'],

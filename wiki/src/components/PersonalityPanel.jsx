@@ -72,7 +72,7 @@ function Spectrum({ def, value }) {
       <div className="spectrum-head">
         <strong>{def.label}</strong>
         <span className={`badge ${over ? 'badge--over' : ''}`}>
-          {numericValue}% · {current ? current.label : 'No trait yet...'}
+          {numericValue}% · {current ? current.label : 'Repère à rédiger'}
         </span>
       </div>
 
@@ -96,7 +96,7 @@ function Spectrum({ def, value }) {
       >
         <span className="spectrum-marker" style={{ left: `${barValue}%` }} />
       </div>
-      {over && <p className="spectrum-over">Above scale by {numericValue - 100}%</p>}
+      {over && <p className="spectrum-over">Dépasse l’échelle de {numericValue - 100} point{numericValue - 100 > 1 ? 's' : ''}</p>}
 
       {anchors.length > 0 && (
         <div className="spectrum-anchors">

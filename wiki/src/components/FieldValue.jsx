@@ -2,6 +2,8 @@
 export default function FieldValue({ field, value }) {
   switch (field.type) {
     case 'list':
+      // Un texte saisi à la place d’une liste reste lisible tel quel.
+      if (!Array.isArray(value)) return value
       return (
         <div className="tags">
           {value.map((v, i) => <span key={`${i}-${v}`} className="tag">{v}</span>)}

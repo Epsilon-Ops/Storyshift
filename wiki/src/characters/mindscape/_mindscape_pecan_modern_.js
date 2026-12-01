@@ -1,8 +1,8 @@
 // Fiche de Pecan.
 // Chargée et indexée par ./index.js : ne pas l’importer directement ailleurs.
 export default {
-  id: 'mindscape_pecan',
-  firstName: 'Pecan',
+  id: 'mindscape_pecan_modern',
+  firstName: 'Modern Pecan',
   lastName: 'Lündstrøm',
   alias: 'Botania\'s fastest athlete',
   icon: 'acorn',
@@ -52,22 +52,8 @@ export default {
     general_intelligence: 48000
   },
   personality: {
-    // Combat
-    determination: 71, // Base [71]
+    determination: 138, // Base [71] (dépasse 100 : affiché au-delà de la barre)
     aggressiveness: 52, // Base [52]
-    bravery: 65, // Base [65%]
-    grit: 77, // Base [77%]
-    valor: 95, // Base [95%]
-    defiance: 75, // Base [75%]
-    competitiveness: 50, // Base [50%]
-
-    // Social
-    empathy: 55, // Base [55%]
-    charisma: 60, // Base [60%]
-    sociability: 67, // Base [67%]
-    encouragement: 76, // Base [76%]
-    courtesy: 41, // Base [41%]
-    diplomacy: 50, // Base [50%]
   },
   history:
     "???",
@@ -178,22 +164,22 @@ export default {
       },
     },
     {
+      id: 'super',
+      name: 'Super Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#42d1f5', '#2d65ff'],
+    },
+    {
       id: 'superstar',
       name: 'Superstar Form',
       subtitle: '???',
       unlock: '???',
       acquiredLabel: '???',
       description: '???',
-      colors: ['#ff7300', '#5d00ff'],
-    },
-    {
-      id: 'supraluminal',
-      name: 'Supraluminal Form',
-      subtitle: '???',
-      unlock: '???',
-      acquiredLabel: '???',
-      description: '???',
-      colors: ['#ffd000', '#c8ff00', '#ffffff'],
+      colors: ['#fd5d00', '#5d00ff'],
     },
     {
       id: 'hyperstar',
@@ -202,7 +188,16 @@ export default {
       unlock: '???',
       acquiredLabel: '???',
       description: '???',
-      colors: ['#fafafa', '#ff9100', '#ff3c00'],
+      colors: ['#fffefd', '#00ffff', '#e17eff'],
+    },
+    {
+      id: 'superliminal',
+      name: 'Superliminal Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#a6ff01', '#f5b942', '#ffffff'],
     },
     {
       id: 'moonscorching',
@@ -211,11 +206,38 @@ export default {
       unlock: '???',
       acquiredLabel: '???',
       description: '???',
-      colors: ['#806902', '#792402'],
+      colors: ['#412d05', '#3d1904'],
     },
     {
-      id: 'bloodghost',
-      name: 'Blood Ghost',
+      id: 'shady',
+      name: 'Shady Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#000000', '#ff0000'],
+    },
+    {
+      id: 'mangledstar',
+      name: 'Mangledstar Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#a466fc', '#f7d8ff', '#fde08f']
+    },
+    {
+      id: 'heartboom',
+      name: 'Heartboom Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ff0077', '#ffffff', '#ff61f7'],
+    },
+    {
+      id: 'bloodwraith',
+      name: 'Bloodwraith',
       subtitle: '???',
       unlock: '???',
       acquiredLabel: '???',
@@ -223,49 +245,129 @@ export default {
       colors: ['#ff0000', '#ffffff'],
     },
     {
-      id: 'super',
-      name: 'Super Form',
+      id: 'royal',
+      name: 'Botaniacorn Royal Armor',
       subtitle: '???',
       unlock: '???',
       acquiredLabel: '???',
       description: '???',
-      colors: ['#00ffea', '#007ce2'],
+      colors: ['#ffaa00', '#ffe600'],
     },
     {
-      id: 'manglestar',
-      name: 'Manglestar Form',
+      id: 'eclipse',
+      name: 'Eclipse Form',
       subtitle: '???',
       unlock: '???',
       acquiredLabel: '???',
       description: '???',
-      colors: ['#eaa6ff', '#a200ff', '#ff5100'],
+      colors: ['#17102e', '#ff4b37', '#ffd166']
     },
     {
-      id: 'shade',
-      name: 'Shady Form',
+      id: 'thundernut',
+      name: 'Thundernut Boost',
       subtitle: '???',
       unlock: '???',
       acquiredLabel: '???',
       description: '???',
-      colors: ['#000000', '#660000'],
+      colors: ['#242b75', '#00d9ff', '#0e2c35']
     },
     {
-      id: 'heartbloom',
-      name: 'Heartbloom Form',
+      id: 'hellstar',
+      name: 'Hellstar Form',
       subtitle: '???',
       unlock: '???',
       acquiredLabel: '???',
       description: '???',
-      colors: ['#ff7ce9', '#ff2655', '#fff7f9'],
+      colors: ['#8f0000', '#ff3b00', '#ffcf33']
     },
     {
-      id: 'sir-rosegold',
-      name: 'Sir Rosegold Form',
+      id: 'prismatic',
+      name: 'Prismatic Form',
       subtitle: '???',
       unlock: '???',
       acquiredLabel: '???',
       description: '???',
-      colors: ['#ffe600', '#ffbb00', '#daba97'],
+      colors: ['#ff4dca', '#42e8ff', '#baff45']
+    },
+    {
+      id: 'blackstar',
+      name: 'Blackstar Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#050505', '#4b006e', '#fd5d00']
+    },
+    {
+      id: 'finalstar',
+      name: 'Final Star Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#fffefd', '#000000'],
+    },
+    {
+      id: 'glitch',
+      name: 'Glitch Boost',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ff00c8', '#00ffff', '#160020']
+    },
+    {
+      id: 'pecanplush',
+      name: 'Pecanplush',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ffb5d8', '#b8a0ff', '#fff4df']
+    },
+    {
+      id: 'gardenstar',
+      name: 'Gardenstar Star',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#a6ff01', '#244500', '#ffea00']
+    },
+    {
+      id: 'nightmare',
+      name: 'Nightmare Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#f5b942', '#ffffff']
+    },
+  ],
+  passives: [
+    {
+      id: 'aura_chaos',
+      name: 'Aura de chaos',
+      category: 'Énergie',
+      summary: 'Une aura instable qui dévie légèrement les projectiles.',
+      description: 'En permanence, une fine couche de chaos entoure Pecan. Les projectiles légers sont déviés ; les plus lourds traversent sans effet.',
+      mastery: 5,
+      always: true,
+      trigger: 'Permanent',
+      effects: ['Dévie les projectiles légers'],
+      limits: ['Inefficace contre les projectiles lourds', 'Consomme un peu d’énergie en continu'],
+      links: [{ kind: 'capacite', id: 'chaos_surge' }],
+    },
+  ],
+  skills: [
+    {
+      id: 'lecture_chaos',
+      name: 'Lecture du chaos',
+      category: 'Perception',
+      summary: 'Sentir les variations d’énergie autour de soi avant qu’elles ne se produisent.',
+      mastery: 7,
+      ratings: { theoretical: 70, practical: 55, precision: 60, consistency: 58, executionSpeed: 62, efficiency: 50, adaptability: 66, creativity: 60, improvisation: 64, experience: 52 },
+      links: [{ kind: 'capacite', id: 'chaos_warp' }],
     },
   ],
   combatTree: {
@@ -280,7 +382,7 @@ export default {
         { if: 'Si la ligne de vue est dégagée', next: 'flash' },
         { if: 'Si un mur ou un obstacle bloque la vue', next: 'contourner' },
       ] },
-      { id: 'flash', text: 'Le faisceau aveugle l’ennemi un instant.', abilities: ['forward_spindash', 'super_dash'], outcome: 'Flash de lumière, puis téléportation derrière la cible pour une attaque surprise.' },
+      { id: 'flash', text: 'Le faisceau aveugle l’ennemi un instant.', abilities: ['lumiere', 'teleport'], outcome: 'Flash de lumière, puis téléportation derrière la cible pour une attaque surprise.' },
       { id: 'contourner', text: 'Un mur épais empêche la téléportation : Pecan doit se déplacer à pied.', branches: [
         { if: 'Si l’adversaire sort de sa couverture', next: 'flash' },
         { if: 'Si l’adversaire reste caché', next: 'attendre' },

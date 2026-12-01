@@ -5,6 +5,7 @@ import LocationsPage from './pages/LocationsPage.jsx'
 import EventsPage from './pages/EventsPage.jsx'
 import ObjectsPage from './pages/ObjectsPage.jsx'
 import MatchupsPage from './pages/MatchupsPage.jsx'
+import CodexPage from './pages/CodexPage.jsx'
 
 const PAGES = {
   personnages: CharactersPage,
@@ -12,6 +13,7 @@ const PAGES = {
   evenements: EventsPage,
   objets: ObjectsPage,
   matchups: MatchupsPage,
+  capacites: CodexPage,
 }
 
 // Coquille de l’application : navigation à gauche, contenu à droite.

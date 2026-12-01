@@ -12,6 +12,7 @@ export const SECTIONS = [
   { slug: 'evenements', label: 'Événements', icon: 'bolt' },
   { slug: 'objets', label: 'Objets', icon: 'flask' },
   { slug: 'matchups', label: 'Matchups', icon: 'sword' },
+  { slug: 'capacites', label: 'Codex', icon: 'fire' },
 ]
 
 // Onglets d’une fiche personnage. Statistiques, capacités et combat dépendent de la forme affichée.
@@ -45,10 +46,11 @@ export function parseHash(hash = '') {
     form: form ?? BASE_FORM,
     tab: params.get('onglet') ?? DEFAULT_TAB,
     ability: params.get('capacite'),
+    sub: params.get('sous'),
   }
 }
 
-export function buildHash({ section = DEFAULT_SECTION, id, form, tab, ability } = {}) {
+export function buildHash({ section = DEFAULT_SECTION, id, form, tab, ability, sub } = {}) {
   const parts = [section]
   if (id) parts.push(id)
   if (id && form && form !== BASE_FORM) parts.push(form)
@@ -56,6 +58,7 @@ export function buildHash({ section = DEFAULT_SECTION, id, form, tab, ability } 
   const params = new URLSearchParams()
   if (id && tab && tab !== DEFAULT_TAB) params.set('onglet', tab)
   if (id && ability) params.set('capacite', ability)
+  if (id && sub && sub !== 'capacites') params.set('sous', sub)
   const qs = params.toString()
 
   return `#/${parts.map(encodeURIComponent).join('/')}${qs ? `?${qs}` : ''}`

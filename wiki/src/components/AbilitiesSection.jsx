@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { getAbility } from '../data/abilities.js'
+import { masteryTier } from '../data/mastery.js'
 import Icon from './Icon.jsx'
+import { MasteryPips } from './Mastery.jsx'
 
-// Tags qui masquent une capacité sur la fiche (elle reste consultable par ailleurs).
+// Tags qui masquent une capacité sur la fiche.
 const HIDDEN_TAGS = ['secret']
 
-// Capacités d’une forme, filtrables par tag. Cliquer sur une carte la sélectionne (détail affiché dessous).
+// Capacités d’une forme : cartes à rang de maîtrise, filtrables par tag.
 export default function AbilitiesSection({ abilities, selectedId, onSelect }) {
   const [tag, setTag] = useState(null)
 
@@ -31,16 +33,19 @@ export default function AbilitiesSection({ abilities, selectedId, onSelect }) {
         {visible.map((a) => {
           const info = getAbility(a.id)
           const on = a.id === selectedId
+          const tier = masteryTier(a.mastery ?? 0)
           return (
             <button
               key={a.id}
-              className={`ability-card ${on ? 'is-selected' : ''}`}
+              className={`ability-card tier-${tier.key} ${on ? 'is-selected' : ''}`}
               aria-pressed={on}
               onClick={() => onSelect(a.id)}
             >
+              <span className="ability-card__rank">{tier.label}</span>
               <Icon name={info.icon} size={30} />
               <span className="ability-card__name">{info.name}</span>
               <span className="muted small">{info.summary}</span>
+              <MasteryPips value={a.mastery ?? 0} compact />
               <span className="tags">
                 {a.tags.map((t, i) => <span key={`${i}-${t}`} className="tag small">{t}</span>)}
               </span>

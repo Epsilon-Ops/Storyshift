@@ -11,7 +11,7 @@
 // Un champ vide (null, '' ou []) n’est pas affiché. Un groupe sans champ rempli n’est pas affiché.
 // Les champs de type image/gallery sont utilisés aussi visuellement (portrait, bannière) : voir Portrait.jsx et CharactersPage.jsx.
 
-export const FIELD_GROUPS = [
+const BASE_FIELD_GROUPS = [
   {
     id: 'identity',
     label: 'Identité',
@@ -130,6 +130,14 @@ export const FIELD_GROUPS = [
     ],
   },
 ]
+
+import { DOC_GROUPS } from './fields-doc.js'
+
+// Schéma complet : les sections de base, puis les sections du document « CHARACTER PAGE » (1.1 à 1.11).
+export const FIELD_GROUPS = [...BASE_FIELD_GROUPS, ...DOC_GROUPS]
+
+// Champs de chaque forme (section 1.4 du document), affichés dans la fiche de la forme.
+export { FORM_GROUPS } from './fields-doc.js'
 
 // Champs à afficher dans les sections (hors champs cachés).
 export const visibleFields = (group) => group.fields.filter((f) => !f.hidden)

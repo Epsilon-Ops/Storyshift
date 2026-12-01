@@ -1,6 +1,7 @@
 import { hasValue } from '../characters/fields.js'
 import Panel from '../layout/Panel.jsx'
 import Fact from '../layout/Fact.jsx'
+import FormDossier from './FormDossier.jsx'
 
 // Aperçu : résumé de la forme affichée, faits clés et liste des formes du personnage.
 export default function CharacterOverview({ character: c, form, route, go }) {
@@ -60,6 +61,11 @@ export default function CharacterOverview({ character: c, form, route, go }) {
             ))}
           </div>
         </Panel>
+      )}
+          {!form.isBase && (
+        <div className="span-2">
+          <FormDossier form={form} />
+        </div>
       )}
     </div>
   )

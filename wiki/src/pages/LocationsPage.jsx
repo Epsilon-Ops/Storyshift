@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { locations } from '../data/locations.js'
-import { characters } from '../characters/index.js'
+import { characters, getCharacter } from '../characters/index.js'
 import { events } from '../data/events.js'
 import { objects } from '../data/objects.js'
 import { pick } from '../utils/lookup.js'
@@ -8,20 +8,26 @@ import PageHero from '../layout/PageHero.jsx'
 import Panel from '../layout/Panel.jsx'
 import TagList from '../components/TagList.jsx'
 
-// Icône affichée devant chaque type de lieu.
-const TYPE_ICON = {
-  Univers: '🌌',
-  Dimension: '🌀',
-  Planète: '🪐',
-  Continent: '🗺️',
-  Région: '🧭',
-  Ville: '🏙️',
-  Structure: '🏛️',
-  Zone: '🌊',
+// Échelle des lieux, du plus vaste au plus petit. `theme` donne l’ambiance du niveau ; `icon` l’emblème.
+export const TYPES = {
+  Multivers: { icon: '🌌', theme: 'multivers' },
+  Univers: { icon: '🌀', theme: 'univers' },
+  Espace: { icon: '☄️', theme: 'espace' },
+  Planète: { icon: '🪐', theme: 'planete' },
+  Océan: { icon: '🌊', theme: 'ocean' },
+  Continent: { icon: '🗺️', theme: 'continent' },
+  Pays: { icon: '🏳️', theme: 'pays' },
+  Paysage: { icon: '🏞️', theme: 'paysage' },
+  Ville: { icon: '🏙️', theme: 'ville' },
+  Zone: { icon: '📍', theme: 'zone' },
+  'Sous-zone': { icon: '🔸', theme: 'zone' },
+  Quartier: { icon: '🏘️', theme: 'quartier' },
 }
+const typeOf = (t) => TYPES[t] ?? { icon: '📍', theme: 'zone' }
 
 const byId = Object.fromEntries(locations.map((l) => [l.id, l]))
 const childrenOf = (id) => locations.filter((l) => l.parent === id)
+const ROOTS = locations.filter((l) => !l.parent)
 
 // Chemin complet, de la racine jusqu’au lieu.
 function pathOf(id) {
@@ -34,119 +40,197 @@ function pathOf(id) {
   return chain
 }
 
-// Carte à losanges : chaque losange est un lieu. Le lieu sélectionné affiche son environnement en dossiers.
+// Un lieu est lié à un personnage s’il le cite, ou si un de ses points d’intérêt, ou un lieu en dessous, le cite.
+function linkedTo(loc, charId) {
+  if (!charId) return true
+  if (loc.characters.includes(charId)) return true
+  if (loc.pois.some((p) => p.characters.includes(charId))) return true
+  return childrenOf(loc.id).some((c) => linkedTo(c, charId))
+}
+
+// Position d’un élément sur la carte, en pourcentage. Si aucune position n’est donnée, une grille
+// régulière est calculée (décalée de façon stable pour un rendu organique).
+function layout(items, given = (x) => x) {
+  const n = items.length
+  const cols = Math.max(1, Math.ceil(Math.sqrt(n)))
+  const rows = Math.max(1, Math.ceil(n / cols))
+  return items.map((item, i) => {
+    const g = given(item)
+    if (g) return { item, x: g.x, y: g.y }
+    const col = i % cols
+    const row = Math.floor(i / cols)
+    const jitter = ((item.id.length * 37 + i * 17) % 11) - 5
+    return {
+      item,
+      x: ((col + 0.5) / cols) * 84 + 8 + jitter * 0.3,
+      y: ((row + 0.5) / rows) * 74 + 13 + jitter * 0.4,
+    }
+  })
+}
+
 export default function LocationsPage() {
-  const [selectedId, setSelectedId] = useState('eryos')
-  const selected = byId[selectedId]
-  // Lieux de l’environnement (parent, frères, enfants) : leur étiquette reste visible sur la carte.
-  const near = environmentIds(selected)
+  const [path, setPath] = useState([]) // ids des lieux ouverts, du plus vaste au plus précis
+  const [charId, setCharId] = useState('')
+  const [poiId, setPoiId] = useState(null)
+
+  const currentId = path[path.length - 1] ?? null
+  const current = currentId ? byId[currentId] : null
+  const children = useMemo(() => (current ? childrenOf(current.id) : ROOTS), [current])
+  const theme = current ? typeOf(current.type).theme : 'racine'
+  const placed = layout(children, (c) => (c.x != null ? { x: c.x, y: c.y } : null))
+  const pois = current?.pois ?? []
+  const selectedPoi = pois.find((p) => p.id === poiId) ?? null
+
+  const open = (id) => { setPath((p) => [...p, id]); setPoiId(null) }
+  const up = (depth) => { setPath((p) => p.slice(0, depth)); setPoiId(null) }
+  const focusChar = getCharacter(charId)
 
   return (
     <>
       <PageHero
         eyebrow="Cartographie · 03"
         title="Lieux"
-        subtitle="Choisissez un losange sur la carte. Son environnement, du dossier parent aux lieux qu’il contient, s’affiche en dossiers."
+        subtitle="Ouvrez un dossier pour descendre d’un niveau. Chaque carte ne montre que ce qui se trouve à l’intérieur du lieu ouvert."
       />
 
-      <div className="split split--map">
-        <div className="atlas" role="group" aria-label="Carte des lieux">
-          <span className="atlas__grid" aria-hidden="true" />
-          {locations.map((l) => (
-            <button
-              key={l.id}
-              title={l.name}
-              aria-pressed={l.id === selectedId}
-              className={`map-marker ${l.id === selectedId ? 'is-active' : ''} ${near.has(l.id) ? 'is-near' : ''}`}
-              style={{ left: `${l.x}%`, top: `${l.y}%` }}
-              onClick={() => setSelectedId(l.id)}
-            >
-              <span className="marker-gem" aria-hidden="true" />
-              <span className="marker-label">{l.name}</span>
-            </button>
+      <div className="cosmos-toolbar">
+        <nav className="crumbs" aria-label="Emplacement">
+          <button onClick={() => up(0)} aria-current={!current ? 'location' : undefined}>Multivers</button>
+          {path.map((id, i) => (
+            <span key={id}>
+              <span className="crumbs__sep">›</span>
+              <button onClick={() => up(i + 1)} aria-current={i === path.length - 1 ? 'location' : undefined}>
+                {byId[id].name}
+              </button>
+            </span>
           ))}
-        </div>
+        </nav>
 
-        {selected && <LocationEnvironment location={selected} onSelect={setSelectedId} />}
+        <label className="char-filter">
+          <span>Voir le lien avec</span>
+          <select value={charId} onChange={(e) => setCharId(e.target.value)}>
+            <option value="">Tous les lieux</option>
+            {characters.map((c) => <option key={c.id} value={c.id}>{c.firstName} {c.lastName}</option>)}
+          </select>
+        </label>
+      </div>
+
+      <div className="cosmos-layout">
+        <section className={`cosmos cosmos--${theme}`} key={currentId ?? 'root'} aria-label={current ? current.name : 'Multivers'}>
+          <span className="cosmos__veil" aria-hidden="true" />
+
+          {current && (
+            <button className="cosmos__up" onClick={() => up(path.length - 1)}>← Remonter</button>
+          )}
+
+          {placed.map(({ item, x, y }) => {
+            const t = typeOf(item.type)
+            const dim = !linkedTo(item, charId)
+            const count = childrenOf(item.id).length
+            return (
+              <button
+                key={item.id}
+                className={`place ${dim ? 'is-dim' : ''}`}
+                style={{ left: `${x}%`, top: `${y}%` }}
+                onClick={() => open(item.id)}
+                title={item.description}
+              >
+                <span className="place__gem" aria-hidden="true"><span>{t.icon}</span></span>
+                <span className="place__name">{item.name}</span>
+                <span className="place__meta">{item.type}{count ? ` · ${count}` : ''}</span>
+              </button>
+            )
+          })}
+
+          {pois.map((p, i) => {
+            const x = p.x ?? 14 + ((i * 29) % 70)
+            const y = p.y ?? 84 - ((i * 13) % 20)
+            const dim = charId && !p.characters.includes(charId)
+            return (
+              <button
+                key={p.id}
+                className={`poi ${p.kind === 'Monument' ? 'is-monument' : ''} ${poiId === p.id ? 'is-selected' : ''} ${dim ? 'is-dim' : ''}`}
+                style={{ left: `${x}%`, top: `${y}%` }}
+                onClick={() => setPoiId(p.id)}
+                aria-pressed={poiId === p.id}
+              >
+                <span className="poi__star" aria-hidden="true">{p.kind === 'Monument' ? '🏛️' : '⭐'}</span>
+                <span className="poi__name">{p.name}</span>
+              </button>
+            )
+          })}
+
+          {children.length === 0 && pois.length === 0 && (
+            <p className="cosmos__empty">Rien d’autre n’est recensé à cet endroit.</p>
+          )}
+        </section>
+
+        <LevelDetail
+          level={current}
+          selectedPoi={selectedPoi}
+          onClosePoi={() => setPoiId(null)}
+          focusChar={focusChar}
+          pois={pois}
+          onPoi={setPoiId}
+        />
       </div>
     </>
   )
 }
 
-// Identifiants du parent, des frères et des enfants d’un lieu.
-function environmentIds(l) {
-  const ids = new Set([l.id, ...childrenOf(l.id).map((c) => c.id)])
-  if (l.parent) {
-    ids.add(l.parent)
-    childrenOf(l.parent).forEach((s) => ids.add(s.id))
-  } else {
-    locations.filter((x) => !x.parent).forEach((r) => ids.add(r.id))
+// Fiche du niveau courant : description, points d’intérêt, événements et objets. Vide à la racine.
+function LevelDetail({ level, selectedPoi, onClosePoi, focusChar, pois, onPoi }) {
+  if (selectedPoi) {
+    return (
+      <Panel accent className="cosmos-detail">
+        <span className="badge">{selectedPoi.kind === 'Monument' ? '🏛️' : '⭐'} {selectedPoi.kind}</span>
+        <h2 className="detail-title">{selectedPoi.name}</h2>
+        <p className="prose">{selectedPoi.description}</p>
+        <TagList title="Personnages" items={pick(characters, selectedPoi.characters).map((c) => `${c.firstName} ${c.lastName}`)} />
+        <TagList title="Événements" items={pick(events, selectedPoi.events).map((e) => e.title)} />
+        <button className="back" onClick={onClosePoi}>← Retour à {level?.name ?? 'la carte'}</button>
+      </Panel>
+    )
   }
-  return ids
-}
 
-// Environnement d’un lieu : chemin, contenu du dossier parent, sous-lieux et liens.
-function LocationEnvironment({ location: l, onSelect }) {
-  const trail = pathOf(l.id)
-  const parent = l.parent ? byId[l.parent] : null
-  const siblings = parent ? childrenOf(parent.id) : locations.filter((x) => !x.parent)
-  const children = childrenOf(l.id)
+  if (!level) {
+    return (
+      <Panel className="cosmos-detail">
+        <span className="eyebrow">Multivers</span>
+        <p className="prose">Choisissez un multivers pour voir ses univers. Chaque niveau n’affiche que son contenu direct.</p>
+        {focusChar && (
+          <p className="muted small">
+            Les lieux en surbrillance sont ceux liés à {focusChar.firstName}, directement ou dans leurs sous-lieux.
+          </p>
+        )}
+      </Panel>
+    )
+  }
 
-  const linkedCharacters = pick(characters, l.characters).map((c) => `${c.firstName} ${c.lastName}`)
-  const linkedEvents = pick(events, l.events).map((e) => e.title)
-  const linkedObjects = pick(objects, l.objects).map((o) => o.name)
-
+  const trail = pathOf(level.id)
   return (
-    <Panel accent className="explorer__folder">
-      <nav className="crumbs" aria-label="Emplacement">
-        {trail.map((step, i) => (
-          <span key={step.id}>
-            {i > 0 && <span className="crumbs__sep">›</span>}
-            <button onClick={() => onSelect(step.id)} aria-current={step.id === l.id ? 'location' : undefined}>
-              {step.name}
-            </button>
-          </span>
-        ))}
-      </nav>
+    <Panel accent className="cosmos-detail">
+      <span className="badge">{typeOf(level.type).icon} {level.type}</span>
+      <h2 className="detail-title">{level.name}</h2>
+      <p className="prose">{level.description}</p>
+      <p className="muted small">{trail.length} niveau{trail.length > 1 ? "x" : ""} depuis le multivers · {childrenOf(level.id).length} sous-lieu{childrenOf(level.id).length > 1 ? 'x' : ''}</p>
 
-      <span className="badge">{TYPE_ICON[l.type] ?? '📍'} {l.type}</span>
-      <h2 className="detail-title">{l.name}</h2>
-      <p className="prose">{l.description}</p>
-
-      <h3 className="folder-heading">
-        {parent ? `Dans ${parent.name}` : 'Univers et dimensions'}
-      </h3>
-      <div className="folder-grid">
-        {siblings.map((s) => (
-          <FolderCard key={s.id} place={s} current={s.id === l.id} onSelect={onSelect} />
-        ))}
-      </div>
-
-      <h3 className="folder-heading">
-        {children.length ? `Contient ${children.length} lieu${children.length > 1 ? 'x' : ''}` : 'Aucun sous-lieu'}
-      </h3>
-      {children.length > 0 && (
-        <div className="folder-grid">
-          {children.map((c) => (
-            <FolderCard key={c.id} place={c} onSelect={onSelect} />
-          ))}
-        </div>
+      {pois.length > 0 && (
+        <>
+          <span className="eyebrow">Points d’intérêt</span>
+          <ul className="plain-list">
+            {pois.map((p) => (
+              <li key={p.id}>
+                <button className="link-btn" onClick={() => onPoi(p.id)}>{p.kind === 'Monument' ? '🏛️' : '⭐'} {p.name}</button>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
-      <TagList title="Personnages" items={linkedCharacters} />
-      <TagList title="Événements" items={linkedEvents} />
-      <TagList title="Objets" items={linkedObjects} />
+      <TagList title="Personnages" items={pick(characters, level.characters).map((c) => `${c.firstName} ${c.lastName}`)} />
+      <TagList title="Événements" items={pick(events, level.events).map((e) => e.title)} />
+      <TagList title="Objets" items={pick(objects, level.objects).map((o) => o.name)} />
     </Panel>
-  )
-}
-
-function FolderCard({ place, current = false, onSelect }) {
-  const count = childrenOf(place.id).length
-  return (
-    <button className={`folder ${current ? 'is-here' : ''}`} aria-current={current ? 'location' : undefined} onClick={() => onSelect(place.id)}>
-      <span className="folder__icon" aria-hidden="true">{TYPE_ICON[place.type] ?? '📍'}</span>
-      <span className="folder__name">{place.name}</span>
-      <span className="muted small">{place.type} · {count} sous-lieu{count > 1 ? 'x' : ''}</span>
-    </button>
   )
 }

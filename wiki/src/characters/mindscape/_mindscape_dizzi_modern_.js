@@ -2,7 +2,7 @@
 // Chargée et indexée par ./index.js : ne pas l’importer directement ailleurs.
 export default {
   id: 'mindscape_dizzi_modern',
-  firstName: 'Modern Dizzi',
+  firstName: 'Dizzi',
   lastName: 'Flutterbloon',
   alias: '???',
   icon: 'bat',
@@ -81,6 +81,35 @@ export default {
   ],*/
   locations: ['???'],
   objects: ['???'],
+  forms: [
+    {
+      id: 'pearl',
+      name: 'Pearlskin Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ffffff', '#d4f6ff'],
+    },
+    {
+      id: 'flowerstand',
+      name: 'Flowerstand',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ff0077', '#ca0033'],
+    },
+    {
+      id: 'heartboom',
+      name: 'Heartboom Form',
+      subtitle: '???',
+      unlock: '???',
+      acquiredLabel: '???',
+      description: '???',
+      colors: ['#ff61f7', '#ffffff', '#ff0077'],
+    },
+  ],
   abilities: [
     {
       id: '???',
