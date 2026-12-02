@@ -104,18 +104,6 @@ export default {
       ],*/
     },
   ],
-  arcs: [
-    {
-      id: 'sa-dx-tails',
-      title: 'Sonic Adventure DX',
-      dateLabel: 'Époque Mobius',
-      summary: 'Le crash de Tails sur la plage, et la course pour le retrouver.',
-      steps: [
-        { id: 't1', dateLabel: 'Jour 2', kind: 'scene', title: 'Atterrissage forcé', description: 'Le Tornado perd de l’altitude au-dessus de la plage. Tails n’a que quelques secondes pour se poser.' },
-        { id: 't2', dateLabel: 'Jour 2', kind: 'scene', title: 'Sonic arrive', description: 'Sonic le retrouve dans le sable, encore étourdi, mais déjà prêt à repartir.' },
-      ],
-    },
-  ],
   combatTree: {
     start: 'debut',
     nodes: [

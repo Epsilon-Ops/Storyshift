@@ -133,20 +133,6 @@ export default {
       links: [{ kind: 'mouvement', id: 'attaque_homing' }, { kind: 'passif', id: 'vitesse_supersonique' }],
     },
   ],
-  arcs: [
-    {
-      id: 'sa-dx',
-      title: 'Sonic Adventure DX',
-      dateLabel: 'Époque Mobius',
-      summary: 'Une flotte engloutit Station Square. Sonic affronte Chaos 0, croise Tails échoué sur la plage, puis part le chercher à travers la Côte d’Émeraude.',
-      steps: [
-        { id: 'sa1', dateLabel: 'Jour 1', kind: 'scene', title: 'Station Square engloutie', description: 'La flotte du Dr. Eggman recouvre Station Square. Les rues se vident, la ville disparaît sous l’ombre des navires.' },
-        { id: 'sa2', dateLabel: 'Jour 1', kind: 'combat', result: 'Victoire', title: 'Modern Sonic contre Chaos 0', description: 'Un duel 1 contre 1 classique. Sonic remporte le combat face à Chaos 0.' },
-        { id: 'sa3', dateLabel: 'Jour 2', kind: 'scene', title: 'Tails s’écrase sur la plage', description: 'En pleine course, Sonic croise Modern Tails dont l’appareil s’écrase sur le sable.' },
-        { id: 'sa4', dateLabel: 'Jour 2', kind: 'voyage', title: 'Stage : Côte d’Émeraude', description: 'Objectif : retrouver Tails. Sonic traverse falaises et ruines de la Côte d’Émeraude avant que la flotte ne prenne le contrôle du littoral.' },
-      ],
-    },
-  ],
   forms: [
     {
       id: 'super',

@@ -108,7 +108,6 @@ function normalize(raw) {
     abilities: raw.abilities ?? [],
     passives: raw.passives ?? [],
     skills: raw.skills ?? [],
-    arcs: raw.arcs ?? [],
     relationships: (raw.relationships ?? []).filter((r) => r && r.with),
     locations: raw.locations ?? [],
     objects: raw.objects ?? [],

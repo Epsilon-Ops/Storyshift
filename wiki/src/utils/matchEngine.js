@@ -8,6 +8,7 @@ import { statScore } from './stats.js'
 import { resolveForm } from './forms.js'
 import { locations } from '../data/locations.js'
 import { getAbility } from '../data/abilities.js'
+import { storiesWith } from '../data/events.js'
 
 // ---------- Types de match ----------
 // focus : importance de chaque facteur (0 = ignoré). stats / personality : clés utilisées pour les facteurs.
@@ -213,7 +214,7 @@ function rawProfile(fighter, globals, opponents, teammates) {
   const mastery = avg(enabledAbilities.map((a) => a.mastery ?? 0))
   const skillExp = avg(char.skills.map((sk) => sk.ratings?.experience).filter((x) => x != null))
   const expParts = [
-    char.arcs.length ? clamp(char.arcs.length * 25) : null,
+    storiesWith(char.id).length ? clamp(storiesWith(char.id).length * 25) : null,
     mastery != null ? clamp((mastery / 14) * 100) : null,
     skillExp,
   ].filter((x) => x != null)
